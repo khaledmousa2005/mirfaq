@@ -111,13 +111,42 @@
     }
   }
   function valid(c) { return c && typeof c === "object" && !Array.isArray(c) && (c.version === undefined || typeof c.version === "number"); }
-  function fetchRemote() {
-    if (!navigator.onLine || !/^https:\/\//.test(MF_CONFIG_URL)) return;
-    const ctl = ("AbortController" in window) ? new AbortController() : null; const to = setTimeout(() => ctl && ctl.abort(), 6000);
-    fetch(MF_CONFIG_URL + "?t=" + Math.floor(Date.now() / 600000), { cache: "no-store", signal: ctl ? ctl.signal : undefined })
-      .then((r) => r.ok ? r.json() : Promise.reject()).then((c) => {
-        if (!valid(c)) return; localStorage.setItem(KEY, JSON.stringify(c)); cfg = withDefaults(c); window.mfRemote = cfg; try { window.dispatchEvent(new Event("mfconfig")); } catch (e) {} show();
-      }).catch(() => {}).finally(() => clearTimeout(to));
+  function why(c) {
+    const out = [];
+    const chk = (n, o) => { if (!o) { out.push(n + ": لا يوجد"); return; } if (!o.on) out.push(n + ": مغلق"); else if (!o.id) out.push(n + ": بلا معرّف"); else if (!inWindow(o)) out.push(n + ": خارج التاريخ"); else out.push(n + ": مفعّل"); };
+    chk("الإعلان", c.banner); chk("البوب أب", c.popup); return out.join(" | ");
   }
+  function status(r, extra) {
+    try { localStorage.setItem("mirfaq.cfgStatus", JSON.stringify({ t: Date.now(), r: r, v: (cfg && cfg.version) || 0, w: why(cfg || {}), x: extra || "" })); } catch (e) {}
+  }
+  window.mfCfgStatus = () => { try { return JSON.parse(localStorage.getItem("mirfaq.cfgStatus") || "null"); } catch (e) { return null; } };
+  function apply(c, how) {
+    if (!valid(c)) { status("ملف غير صالح", how); return false; }
+    localStorage.setItem(KEY, JSON.stringify(c)); cfg = withDefaults(c); window.mfRemote = cfg;
+    try { window.dispatchEvent(new Event("mfconfig")); } catch (e) {}
+    status("تم التحميل ✓", how); show(); return true;
+  }
+  function viaXhr() {
+    return new Promise((res, rej) => {
+      try {
+        const x = new XMLHttpRequest(); x.open("GET", MF_CONFIG_URL + "?t=" + Date.now()); x.timeout = 8000;
+        x.onload = () => { if (x.status === 200) { try { res(JSON.parse(x.responseText)); } catch (e) { rej("JSON"); } } else rej("HTTP " + x.status); };
+        x.onerror = () => rej("XHR شبكة"); x.ontimeout = () => rej("XHR مهلة"); x.send();
+      } catch (e) { rej("XHR " + (e && e.name)); }
+    });
+  }
+  function fetchRemote() {
+    // لا نعتمد على navigator.onLine: يكون خاطئاً أحياناً داخل WebView
+    const ctl = ("AbortController" in window) ? new AbortController() : null; const to = setTimeout(() => ctl && ctl.abort(), 8000);
+    status("جارٍ التحميل...");
+    fetch(MF_CONFIG_URL + "?t=" + Date.now(), { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+      .then((r) => r.ok ? r.json() : Promise.reject("HTTP " + r.status))
+      .then((c) => { apply(c, "fetch"); })
+      .catch((e1) => {
+        viaXhr().then((c) => { apply(c, "xhr بعد فشل fetch (" + (e1 && e1.name || e1) + ")"); })
+          .catch((e2) => { status("فشل التحميل", "fetch: " + (e1 && e1.name || e1) + " / " + e2 + (navigator.onLine ? "" : " (الجهاز يقول أوفلاين)")); });
+      }).finally(() => clearTimeout(to));
+  }
+  window.mfFetchConfig = fetchRemote;
   document.addEventListener("DOMContentLoaded", () => { setTimeout(show, 0); setTimeout(show, 400); fetchRemote(); });
 })();
