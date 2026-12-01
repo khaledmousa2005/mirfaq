@@ -5,64 +5,260 @@
 fieldset{border:1px solid #cfc3a0;border-radius:14px;margin:12px 0;padding:12px;background:#fffdf8}legend{font-weight:700;color:#0f6b57}
 label{display:block;margin:8px 0 2px;font-size:.9rem}input,select,textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cfc3a0;border-radius:10px;font:inherit}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}button{background:#0f6b57;color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;margin:4px 4px 0 0}
+button.alt{background:#8a7a4f}button.ghost{background:transparent;color:#0f6b57;border:1px solid #0f6b57}
 pre{background:#10302b;color:#e8f2ee;padding:12px;border-radius:12px;overflow:auto;direction:ltr;text-align:left;font-size:.8rem}.chk{display:flex;gap:6px;align-items:center}.chk input{width:auto}
+.state{font-size:.9rem;padding:8px 10px;border-radius:10px;background:#efe9d8;margin:6px 0}
+.state.ok{background:#e2f3ec;color:#0f6b57}.state.err{background:#fdeaea;color:#a32424}.state.wait{background:#fdf4e2;color:#8a6a12}
+.state a{color:inherit;font-weight:700}
+.hint{font-size:.82rem;opacity:.8;margin:4px 0}
 </style></head><body><main>
 <h1>لوحة تحكم مِرفاق</h1>
-<p>املأ الحقول، انسخ الناتج، والصقه في ملف <b>config.json</b> في مستودع GitHub الخاص بك (من واجهة الويب)، ثم احفظ. التطبيق يلتقطه عند توفر الإنترنت. لا يوجد أي كلمة سر أو مفتاح في هذه الصفحة، والنشر يتم من حسابك أنت.</p>
+<div class="state" id="loadstate">بتحميل الإعدادات الحالية من الموقع…</div>
+
+<fieldset><legend>حفظ ونشر مباشر</legend>
+<div class="state" id="tokstate">…</div>
+<p class="hint">التوكن بيتحفظ على المتصفح ده بس (مش بيتبعت لأي حد ومش موجود جوه الصفحة). لو مش عندك توكن: افتح <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> ← Generate new token (classic) ← علّم على <b>repo</b> ← Generate ← انسخ اللي يبدأ بـ ghp_ والصقه هنا مرة واحدة.</p>
+<div class="row"><div style="flex:2"><label>GitHub token</label><input id="tok" type="password" dir="ltr" autocomplete="off" placeholder="ghp_..."></div></div>
+<div class="row"><button type="button" id="tsave">حفظ التوكن</button><button type="button" class="ghost" id="tclear">مسح التوكن</button></div>
+<div class="state" id="savestate" style="display:none"></div>
+<div class="row"><button type="button" id="publish">حفظ ونشر</button><button type="button" class="ghost" id="reload">إعادة تحميل من الموقع</button></div>
+<p class="hint">«حفظ ونشر» بيكتب ملف config.json في مستودع mirfaq-config على طول. جيت هاب بياخد دقيقة–دقيقتين ينشر التعديل، والتطبيق بيسحب الإعدادات كل 10 دقايق (لو التطبيق مفتوح، اقفله وافتحه).</p>
+</fieldset>
+
 <fieldset><legend>إعلان أعلى الصفحة الرئيسية</legend>
 <div class="chk"><input type="checkbox" id="b_on"><label for="b_on" style="margin:0">تفعيل الإعلان</label></div>
-<label>معرّف الإعلان (غيّره لإعلان جديد ليظهر حتى لمن أغلق القديم)</label><input id="b_id" value="ann-1">
+<label>معرّف الإعلان (غيّره لإعلان جديد ليظهر حتى لمن أغلق القديم)</label><input id="b_id">
 <label>النص (عربي)</label><textarea id="b_ar" rows="2"></textarea>
 <div class="row"><div><label>English</label><input id="b_en"></div><div><label>Français</label><input id="b_fr"></div><div><label>Español</label><input id="b_es"></div><div><label>Türkçe</label><input id="b_tr"></div></div>
 <div class="row"><div><label>الشكل</label><select id="b_style"><option value="">زمردي</option><option value="gold">ذهبي</option><option value="alert">تنبيه</option></select></div>
 <div><label>يبدأ (اختياري)</label><input id="b_start" type="datetime-local"></div><div><label>ينتهي (اختياري)</label><input id="b_end" type="datetime-local"></div></div>
-<label>رابط صورة https (اختياري)</label><input id="b_img" dir="ltr">
+<label>صورة الإعلان (ارفعها من جهازك أو الصق رابط https)</label><div class="row"><div style="flex:2"><input id="b_img" dir="ltr" placeholder="https://... أو ارفع صورة من جهازك"></div></div><div class="row"><input type="file" id="b_file" accept="image/*" style="flex:2"><button type="button" class="ghost" id="b_clr">مسح الصورة</button></div><div id="b_prev" class="hint"></div>
 <div class="row"><div><label>نص الزر (اختياري)</label><input id="b_bl"></div><div><label>رابط الزر: https://... أو صفحة مثل names.html</label><input id="b_bk" dir="ltr"></div></div>
-<div class="chk"><input type="checkbox" id="b_dis" checked><label for="b_dis" style="margin:0">يمكن إغلاقه</label></div></fieldset>
+<div class="chk"><input type="checkbox" id="b_dis"><label for="b_dis" style="margin:0">يمكن إغلاقه</label></div></fieldset>
+
 <fieldset><legend>نافذة إعلان عند فتح التطبيق</legend>
 <div class="chk"><input type="checkbox" id="p_on"><label for="p_on" style="margin:0">تفعيل النافذة</label></div>
-<label>معرّف (غيّره لنافذة جديدة)</label><input id="p_id" value="pop-1">
-<div class="chk"><input type="checkbox" id="p_once" checked><label for="p_once" style="margin:0">تظهر مرة واحدة فقط لكل مستخدم</label></div>
+<label>معرّف (غيّره لنافذة جديدة)</label><input id="p_id">
+<div class="chk"><input type="checkbox" id="p_once"><label for="p_once" style="margin:0">تظهر مرة واحدة فقط لكل مستخدم</label></div>
 <label>العنوان (عربي، اختياري)</label><input id="p_tar"><label>النص (عربي)</label><textarea id="p_ar" rows="3"></textarea>
 <div class="row"><div><label>English</label><input id="p_en"></div><div><label>Français</label><input id="p_fr"></div><div><label>Español</label><input id="p_es"></div><div><label>Türkçe</label><input id="p_tr"></div></div>
 <div class="row"><div><label>يبدأ (اختياري)</label><input id="p_start" type="datetime-local"></div><div><label>ينتهي (اختياري)</label><input id="p_end" type="datetime-local"></div></div>
-<label>رابط صورة https (اختياري)</label><input id="p_img" dir="ltr">
+<label>صورة النافذة (ارفعها من جهازك أو الصق رابط https)</label><div class="row"><div style="flex:2"><input id="p_img" dir="ltr" placeholder="https://... أو ارفع صورة من جهازك"></div></div><div class="row"><input type="file" id="p_file" accept="image/*" style="flex:2"><button type="button" class="ghost" id="p_clr">مسح الصورة</button></div><div id="p_prev" class="hint"></div>
 <div class="row"><div><label>نص الزر (اختياري)</label><input id="p_bl"></div><div><label>رابط الزر: https://... أو صفحة مثل names.html</label><input id="p_bk" dir="ltr"></div></div></fieldset>
+
 <fieldset><legend>تشغيل / إيقاف الأقسام</legend><div id="feat" class="row"></div></fieldset>
-<fieldset><legend>قسم الصدقة والتبرع (الأرقام محفوظة لكن لا تُعرض حالياً حتى تُحدَّد الحملة، وزر الإغلاق يعمل)</legend>
-<div class="chk"><input type="checkbox" id="d_on" checked><label for="d_on" style="margin:0">قسم الدعم مفتوح (أزِل العلامة لإغلاقه وإظهار رسالة الصيانة)</label></div>
+
+<fieldset><legend>قسم الصدقة والتبرع</legend>
+<div class="chk"><input type="checkbox" id="d_on"><label for="d_on" style="margin:0">قسم الدعم مفتوح (أزِل العلامة لإغلاقه وإظهار رسالة الصيانة)</label></div>
 <label>رسالة الإغلاق / الصيانة (عربي)</label><textarea id="d_closed" rows="2" placeholder="نعمل على صيانة هذا القسم، وسيعود قريباً بإذن الله."></textarea>
-<label>النص التمهيدي لحملات الخالد تك</label><textarea id="d_intro" rows="3">الخالد تك بتجمع تبرعات الحملات دي وبتشتري بيها وتوصّل المساعدات للمستحقين بنفسها، من غير ما تقتطع أي مبلغ لنفسها.</textarea>
-<div class="chk"><input type="checkbox" id="d_f_on" checked><label for="d_f_on" style="margin:0">فوري مفعّل</label></div>
-<div class="row"><div><label>رقم فوري</label><input id="d_f_num" dir="ltr" inputmode="tel" placeholder="أرقام فقط" value="5078086707280876"></div><div><label>الاسم المسجّل (اختياري)</label><input id="d_f_name"></div></div>
-<div class="chk"><input type="checkbox" id="d_e_on" checked><label for="d_e_on" style="margin:0">اتصالات كاش مفعّل</label></div>
-<div class="row"><div><label>رقم اتصالات كاش</label><input id="d_e_num" dir="ltr" inputmode="tel" placeholder="أرقام فقط" value="01148223698"></div><div><label>الاسم المسجّل (اختياري)</label><input id="d_e_name"></div></div>
+<label>النص التمهيدي لحملات الخالد تك</label><textarea id="d_intro" rows="3"></textarea>
+<div class="chk"><input type="checkbox" id="d_f_on"><label for="d_f_on" style="margin:0">فوري مفعّل</label></div>
+<div class="row"><div><label>رقم فوري</label><input id="d_f_num" dir="ltr" inputmode="tel" placeholder="أرقام فقط"></div><div><label>الاسم المسجّل (اختياري)</label><input id="d_f_name"></div></div>
+<div class="chk"><input type="checkbox" id="d_e_on"><label for="d_e_on" style="margin:0">اتصالات كاش مفعّل</label></div>
+<div class="row"><div><label>رقم اتصالات كاش</label><input id="d_e_num" dir="ltr" inputmode="tel" placeholder="أرقام فقط"></div><div><label>الاسم المسجّل (اختياري)</label><input id="d_e_name"></div></div>
 <label>حملات التبرع (الاسم، الكود، الوصف)</label><div id="camps"></div><button type="button" id="addc">+ إضافة حملة</button>
-<p style="font-size:.85rem;opacity:.8">ملاحظة: التطبيق لا يستقبل مدفوعات. يعرض الرقم للنسخ فقط. اترك الرقم فارغاً لتظهر عبارة «سيُضاف الرقم قريباً».</p></fieldset>
-<fieldset><legend>صيانة</legend><div class="chk"><input type="checkbox" id="m_on"><label for="m_on" style="margin:0">إيقاف التطبيق مؤقتاً برسالة</label></div><label>الرسالة</label><input id="m_ar" value="التطبيق تحت الصيانة، نعود قريباً"></fieldset>
-<fieldset><legend>تنبيه تحديث</legend><div class="chk"><input type="checkbox" id="u_on"><label for="u_on" style="margin:0">إظهار</label></div><label>النص</label><input id="u_ar" value="يتوفر إصدار جديد من مِرفاق"><label>رابط التحميل https</label><input id="u_link" dir="ltr"><label>معرّف (غيّره لكل إشعار)</label><input id="u_id" value="v2.5"><label>رقم إصدار الـAPK الجديد (versionCode، مثلاً 8). يظهر الإشعار فقط لمن عنده رقم أقل</label><input id="u_vc" type="number" min="1" value="8"></fieldset>
-<button id="gen">توليد config.json</button><button id="copy">نسخ</button><button id="dl">تنزيل</button>
+<p class="hint">ملاحظة: التطبيق لا يستقبل مدفوعات. يعرض الرقم للنسخ فقط. اترك الرقم فارغاً لتظهر عبارة «سيُضاف الرقم قريباً».</p></fieldset>
+
+<fieldset><legend>صيانة</legend><div class="chk"><input type="checkbox" id="m_on"><label for="m_on" style="margin:0">إيقاف التطبيق مؤقتاً برسالة</label></div><label>الرسالة</label><input id="m_ar"></fieldset>
+
+<fieldset><legend>تنبيه تحديث</legend><div class="chk"><input type="checkbox" id="u_on"><label for="u_on" style="margin:0">إظهار</label></div><label>النص</label><input id="u_ar"><label>رابط التحميل https</label><input id="u_link" dir="ltr"><label>معرّف (غيّره لكل إشعار)</label><input id="u_id"><label>رقم إصدار الـAPK الجديد (versionCode، مثلاً 8). يظهر الإشعار فقط لمن عنده رقم أقل</label><input id="u_vc" type="number" min="1"></fieldset>
+
+<div class="row"><button type="button" id="gen">توليد config.json</button><button type="button" class="alt" id="copy">نسخ</button><button type="button" class="alt" id="dl">تنزيل</button></div>
+<p class="hint">لو النشر المباشر مش شغال، انسخ الناتج ده والصقه في ملف <b>config.json</b> في مستودع mirfaq-config من واجهة GitHub واحفظ.</p>
 <pre id="out"></pre></main>
 <script>
-const F={home:"الرئيسية",qibla:"القبلة",quran:"المصحف",khatmah:"الختمة",cards:"البطاقات",profile:"ملفي",hijri:"التقويم الهجري",ramadan:"إمساكية رمضان",mood:"دعاء على قدر حالك",hajj:"دليل الحج والعمرة",tasbih:"السبحة",azkar:"الأذكار",names:"أسماء الله",stats:"الإحصائيات",achievements:"الإنجازات",missed:"الفائتة",fasting:"الصيام الفائت",nawafel:"النوافل",wudu:"الوضوء",fiqh:"فقه الصلاة",about:"عن مِرفاق"};
-const feat=document.getElementById("feat");Object.keys(F).forEach(k=>{if(k==="home")return;const d=document.createElement("div");d.className="chk";d.innerHTML='<input type="checkbox" id="f_'+k+'" checked><label style="margin:0" for="f_'+k+'"></label>';d.querySelector("label").textContent=F[k];feat.appendChild(d)});
+const OWNER="khaledmousa2005", REPO="mirfaq-config", FPATH="config.json", BRANCH="main";
+const CONFIG_URL="https://khaledmousa2005.github.io/mirfaq-config/config.json";
+const API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+FPATH;
+const LS_CFG="mirfaq.admin.lastConfig", LS_TOK="mirfaq.admin.token";
 const $=i=>document.getElementById(i);
-const DEFC=[{"id": "iftar", "name": "إفطار صائم", "code": "إفطار", "desc": "ساهم في وجبة إفطار كاملة لصائم."}, {"id": "clothes", "name": "الملابس", "code": "ملابس", "desc": "هدوم تستر محتاج."}, {"id": "blanket", "name": "الغطا والدفا", "code": "غطا", "desc": "غطاء وبطاطين تدفّي كل محتاج في برد الشتا."}];
-function addCamp(c){const d=document.createElement("div");d.className="row";d.innerHTML='<div><label>الاسم</label><input class="c_n"></div><div><label>الكود</label><input class="c_c"></div><div style="flex:2"><label>الوصف</label><input class="c_d"></div><button type="button" class="c_x">حذف</button>';d.querySelector(".c_n").value=c.name||"";d.querySelector(".c_c").value=c.code||"";d.querySelector(".c_d").value=c.desc||"";d.querySelector(".c_x").onclick=()=>d.remove();document.getElementById("camps").appendChild(d)}
-DEFC.forEach(addCamp);document.getElementById("addc").onclick=()=>addCamp({});
+const F={home:"الرئيسية",qibla:"القبلة",quran:"المصحف",khatmah:"الختمة",cards:"البطاقات",profile:"ملفي",hijri:"التقويم الهجري",ramadan:"إمساكية رمضان",mood:"دعاء على قدر حالك",hajj:"دليل الحج والعمرة",tasbih:"السبحة",azkar:"الأذكار",names:"أسماء الله",stats:"الإحصائيات",achievements:"الإنجازات",missed:"الفائتة",fasting:"الصيام الفائت",nawafel:"النوافل",wudu:"الوضوء",fiqh:"فقه الصلاة",about:"عن مِرفاق"};
+const DEFC=[{"id":"c1","name":"إفطار صائم","code":"إفطار","desc":"ساهم في وجبة إفطار كاملة لصائم."},{"id":"c2","name":"الملابس","code":"ملابس","desc":"هدوم تستر محتاج."},{"id":"c3","name":"الغطا والدفا","code":"غطا","desc":"غطاء وبطاطين تدفّي كل محتاج في برد الشتا."}];
+let base={};
 
-function gen(){const c={version:Date.now(),features:{},banner:{on:$("b_on").checked,id:$("b_id").value.trim(),text:{ar:$("b_ar").value,en:$("b_en").value,fr:$("b_fr").value,es:$("b_es").value,tr:$("b_tr").value},style:$("b_style").value,dismissible:$("b_dis").checked},maintenance:{on:$("m_on").checked,message:{ar:$("m_ar").value}},update:{on:$("u_on").checked,id:$("u_id").value.trim(),text:{ar:$("u_ar").value},link:$("u_link").value.trim(),latestVersionCode:+$("u_vc").value||undefined}};
-Object.keys(F).forEach(k=>{if(k!=="home")c.features[k]=$("f_"+k).checked});
-if($("b_start").value)c.banner.start=new Date($("b_start").value).toISOString();if($("b_end").value)c.banner.end=new Date($("b_end").value).toISOString();
-if($("b_img").value.trim())c.banner.image=$("b_img").value.trim();
-if($("b_bk").value.trim())c.banner.button={label:{ar:$("b_bl").value},link:$("b_bk").value.trim()};
-const pc={on:$("p_on").checked,id:$("p_id").value.trim(),once:$("p_once").checked,title:{ar:$("p_tar").value},text:{ar:$("p_ar").value,en:$("p_en").value,fr:$("p_fr").value,es:$("p_es").value,tr:$("p_tr").value}};
-if($("p_start").value)pc.start=new Date($("p_start").value).toISOString();if($("p_end").value)pc.end=new Date($("p_end").value).toISOString();
-if($("p_img").value.trim())pc.image=$("p_img").value.trim();if($("p_bk").value.trim())pc.button={label:{ar:$("p_bl").value},link:$("p_bk").value.trim()};c.popup=pc;
-const num=v=>String(v||"").replace(/[^0-9+]/g,"");
-c.donate={on:$("d_on").checked,closedMessage:{ar:$("d_closed").value},intro:{ar:$("d_intro").value},campaigns:[...document.querySelectorAll("#camps .row")].map((r,i)=>({id:"c"+(i+1),name:r.querySelector(".c_n").value.trim(),code:r.querySelector(".c_c").value.trim(),desc:r.querySelector(".c_d").value.trim()})).filter(x=>x.name),methods:{fawry:{on:$("d_f_on").checked,number:num($("d_f_num").value),name:$("d_f_name").value},etisalat:{on:$("d_e_on").checked,number:num($("d_e_num").value),name:$("d_e_name").value}}};
-$("out").textContent=JSON.stringify(c,null,2);return c}
-$("gen").onclick=gen;$("copy").onclick=()=>{gen();navigator.clipboard&&navigator.clipboard.writeText($("out").textContent)};
-$("dl").onclick=()=>{gen();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("out").textContent],{type:"application/json"}));a.download="config.json";a.click()};gen();
-</script><script src="js/ui.js"></script>
+const feat=$("feat");
+Object.keys(F).forEach(k=>{if(k==="home")return;const d=document.createElement("div");d.className="chk";d.innerHTML='<input type="checkbox" id="f_'+k+'" checked><label style="margin:0" for="f_'+k+'"></label>';d.querySelector("label").textContent=F[k];feat.appendChild(d)});
+
+function setV(id,v){const el=$(id);if(el)el.value=(v==null?"":String(v))}
+function toLocal(iso){if(!iso)return"";const d=new Date(iso);if(isNaN(d))return"";const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())}
+function setState(el,html,cls){el.className="state"+(cls?" "+cls:"");el.innerHTML=html;el.style.display=""}
+
+function addCamp(c){const d=document.createElement("div");d.className="row";d.dataset.cid=(c&&c.id)||"";
+ d.innerHTML='<div><label>الاسم</label><input class="c_n"></div><div><label>الكود</label><input class="c_c"></div><div style="flex:2"><label>الوصف</label><input class="c_d"></div><button type="button" class="c_x">حذف</button>';
+ d.querySelector(".c_n").value=(c&&c.name)||"";d.querySelector(".c_c").value=(c&&c.code)||"";d.querySelector(".c_d").value=(c&&c.desc)||"";
+ d.querySelector(".c_x").onclick=()=>d.remove();
+ $("camps").appendChild(d)}
+$("addc").onclick=()=>addCamp({});
+
+/* ---------- تعبئة الحقول من ملف الإعدادات الحالي ---------- */
+function fill(c){
+  base=(c&&typeof c==="object")?c:{};
+  const b=base.banner||{},bt=b.text||{},bb=b.button||{},bbl=bb.label||{};
+  $("b_on").checked=!!b.on;setV("b_id",b.id||"ann-1");
+  setV("b_ar",bt.ar);setV("b_en",bt.en);setV("b_fr",bt.fr);setV("b_es",bt.es);setV("b_tr",bt.tr);
+  setV("b_style",["gold","alert"].includes(b.style)?b.style:"");
+  $("b_dis").checked=b.dismissible!==false;
+  setV("b_start",toLocal(b.start));setV("b_end",toLocal(b.end));
+  setV("b_img",b.image);setV("b_bl",bbl.ar);setV("b_bk",bb.link);
+
+  const p=base.popup||{},pt=p.text||{},pti=p.title||{},pb=p.button||{},pbl=pb.label||{};
+  $("p_on").checked=!!p.on;setV("p_id",p.id||"pop-1");$("p_once").checked=p.once!==false;
+  setV("p_tar",pti.ar);setV("p_ar",pt.ar);setV("p_en",pt.en);setV("p_fr",pt.fr);setV("p_es",pt.es);setV("p_tr",pt.tr);
+  setV("p_start",toLocal(p.start));setV("p_end",toLocal(p.end));
+  setV("p_img",p.image);setV("p_bl",pbl.ar);setV("p_bk",pb.link);
+
+  const m=base.maintenance||{},mm=m.message||{};
+  $("m_on").checked=!!m.on;setV("m_ar",mm.ar);
+
+  const u=base.update||{},ut=u.text||{};
+  $("u_on").checked=!!u.on;setV("u_id",u.id||"v2.5");setV("u_ar",ut.ar);setV("u_link",u.link);
+  setV("u_vc",(typeof u.latestVersionCode==="number")?u.latestVersionCode:"");
+
+  const d=base.donate||{},dm=d.methods||{},fw=dm.fawry||{},et=dm.etisalat||{};
+  $("d_on").checked=d.on!==false;
+  setV("d_closed",(d.closedMessage||{}).ar);setV("d_intro",(d.intro||{}).ar);
+  $("d_f_on").checked=fw.on!==false;setV("d_f_num",fw.number);setV("d_f_name",fw.name);
+  $("d_e_on").checked=et.on!==false;setV("d_e_num",et.number);setV("d_e_name",et.name);
+  $("camps").innerHTML="";
+  (Array.isArray(d.campaigns)&&d.campaigns.length?d.campaigns:DEFC).forEach(addCamp);
+
+  Object.keys(F).forEach(k=>{if(k==="home")return;const el=$("f_"+k);el.checked=!(base.features&&base.features[k]===false)});
+}
+
+/* ---------- بناء ملف الإعدادات من الحقول ---------- */
+function build(){
+  const c={version:Date.now(),features:{}};
+  Object.keys(F).forEach(k=>{if(k!=="home")c.features[k]=$("f_"+k).checked});
+  const banner={on:$("b_on").checked,id:$("b_id").value.trim(),text:{ar:$("b_ar").value,en:$("b_en").value,fr:$("b_fr").value,es:$("b_es").value,tr:$("b_tr").value},style:$("b_style").value,dismissible:$("b_dis").checked};
+  if($("b_start").value)banner.start=new Date($("b_start").value).toISOString();
+  if($("b_end").value)banner.end=new Date($("b_end").value).toISOString();
+  const bimg=$("b_img").value.trim();if(bimg)banner.image=bimg;
+  const blk=$("b_bk").value.trim();if(blk)banner.button={label:{ar:$("b_bl").value},link:blk};
+  c.banner=banner;
+
+  const popup={on:$("p_on").checked,id:$("p_id").value.trim(),once:$("p_once").checked,title:{ar:$("p_tar").value},text:{ar:$("p_ar").value,en:$("p_en").value,fr:$("p_fr").value,es:$("p_es").value,tr:$("p_tr").value}};
+  if($("p_start").value)popup.start=new Date($("p_start").value).toISOString();
+  if($("p_end").value)popup.end=new Date($("p_end").value).toISOString();
+  const pimg=$("p_img").value.trim();if(pimg)popup.image=pimg;
+  const plk=$("p_bk").value.trim();if(plk)popup.button={label:{ar:$("p_bl").value},link:plk};
+  c.popup=popup;
+
+  c.maintenance={on:$("m_on").checked,message:{ar:$("m_ar").value}};
+
+  const up={on:$("u_on").checked,id:$("u_id").value.trim(),text:{ar:$("u_ar").value},link:$("u_link").value.trim()};
+  const vc=parseInt($("u_vc").value,10);if(!isNaN(vc))up.latestVersionCode=vc;
+  c.update=up;
+
+  const num=v=>String(v||"").replace(/[^0-9+]/g,"");
+  c.donate={on:$("d_on").checked,closedMessage:{ar:$("d_closed").value},intro:{ar:$("d_intro").value},
+    campaigns:[...document.querySelectorAll("#camps .row")].map((r,i)=>({id:r.dataset.cid||("c"+(i+1)),name:r.querySelector(".c_n").value.trim(),code:r.querySelector(".c_c").value.trim(),desc:r.querySelector(".c_d").value.trim()})).filter(x=>x.name),
+    methods:{fawry:{on:$("d_f_on").checked,number:num($("d_f_num").value),name:$("d_f_name").value},
+             etisalat:{on:$("d_e_on").checked,number:num($("d_e_num").value),name:$("d_e_name").value}}};
+
+  Object.keys(base).forEach(k=>{if(!(k in c))c[k]=base[k]});
+  return c;
+}
+function gen(){const c=build();$("out").textContent=JSON.stringify(c,null,2);return c}
+
+/* ---------- تحميل الإعدادات الحالية ---------- */
+function loadLive(){
+  setState($("loadstate"),"بتحميل الإعدادات الحالية من الموقع…","wait");
+  return fetch(CONFIG_URL+"?t="+Date.now(),{cache:"no-store"})
+    .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+    .then(c=>{
+      if(!c||typeof c!=="object"||Array.isArray(c))throw new Error("ملف غير صالح");
+      fill(c);try{localStorage.setItem(LS_CFG,JSON.stringify(c))}catch(e){}
+      gen();
+      const v=c.version?(" — نسخة الملف: "+new Date(c.version).toLocaleString("ar-EG")):"";
+      setState($("loadstate"),"اتحمّلت الإعدادات الحالية من الموقع، الحقول مليانة بقيمك"+v,"ok");
+      return c;
+    })
+    .catch(e=>{
+      let cached=null;try{cached=JSON.parse(localStorage.getItem(LS_CFG)||"null")}catch(err){}
+      if(cached){fill(cached);gen();setState($("loadstate"),"مش قادر أقرا الملف من الموقع دلوقتي ("+e.message+")، فتحمّلت آخر نسخة محفوظة على المتصفح ده. اضغط «إعادة تحميل من الموقع» لو النت رجع.","err")}
+      else{fill({});gen();setState($("loadstate"),"مش قادر أقرا الملف من الموقع ("+e.message+"). ابدأت من القيم الافتراضية، ولو ده مش أول مرة عندك إعدادات ممكن تكون ضاعت — اضغط «إعادة تحميل من الموقع».","err")}
+      return null;
+    });
+}
+
+/* ---------- التوكن ---------- */
+function refreshTok(){
+  const t=(localStorage.getItem(LS_TOK)||"").trim();
+  if(t)setState($("tokstate"),"متصل بجيت هاب على المتصفح ده ✅ (التوكن محفوظ)","ok");
+  else setState($("tokstate"),"لسه مش متصل: الصق التوكن تحت مرة واحدة واضغط «حفظ التوكن»، وبعدها «حفظ ونشر» هيشتغل من غير أي خطوة زيادة.","wait");
+}
+$("tsave").onclick=()=>{
+  const v=$("tok").value.trim();
+  if(v.length<20){setState($("tokstate"),"التوكن قصير أو فاضي — اتأكد إنك نسخته كامل (يبدأ بـ ghp_ أو github_pat_).","err");return}
+  localStorage.setItem(LS_TOK,v);$("tok").value="";refreshTok();
+};
+$("tclear").onclick=()=>{localStorage.removeItem(LS_TOK);$("tok").value="";refreshTok()};
+
+/* ---------- النشر ---------- */
+function b64(str){const bytes=new TextEncoder().encode(str);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
+async function publish(){
+  const cfg=gen();
+  const token=(localStorage.getItem(LS_TOK)||"").trim();
+  if(!token){
+    setState($("savestate"),"محتاج التوكن الأول: الصقه في الخانة فوق واضغط «حفظ التوكن»، وبعد كده اضغط «حفظ ونشر» تاني. (أو انسخ الناتج تحت والصقه في GitHub يدوي.)","err");
+    $("tok").focus();return;
+  }
+  setState($("savestate"),"بينشر على جيت هاب…","wait");
+  try{
+    const H={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
+    let sha=null;
+    const g=await fetch(API+"?ref="+BRANCH+"&t="+Date.now(),{headers:H,cache:"no-store"});
+    if(g.ok){const gj=await g.json();sha=gj.sha}
+    else if(g.status===401||g.status===403){throw new Error("التوكن مرفوض ("+g.status+"). اعمله توكن جديد بصلاحية repo والصقه من جديد.")}
+    else if(g.status!==404){throw new Error("مش قادر أقرا الملف من جيت هاب ("+g.status+")")}
+    const body={message:"تحديث إعدادات مِرفاق من لوحة التحكم",content:b64(JSON.stringify(cfg,null,2)+"\n"),branch:BRANCH};
+    if(sha)body.sha=sha;
+    const p=await fetch(API,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify(body)});
+    let pj={};try{pj=await p.json()}catch(e){}
+    if(!p.ok)throw new Error("النشر فشل ("+p.status+") "+(pj.message||""));
+    base=cfg;try{localStorage.setItem(LS_CFG,JSON.stringify(cfg))}catch(e){}
+    const link=document.createElement("a");
+    link.href=(pj.commit&&pj.commit.html_url)||("https://github.com/"+OWNER+"/"+REPO+"/commits/"+BRANCH);
+    link.target="_blank";link.rel="noopener";link.textContent="شوف الكوميت";
+    setState($("savestate"),"تم النشر ✅ جيت هاب بياخد دقيقة–دقيقتين يظهر التعديل على الموقع، والتطبيق بيسحبه كل 10 دقايق. ","ok");
+    $("savestate").appendChild(link);
+  }catch(e){
+    setState($("savestate"),"مشكلة: "+e.message+" — ممكن تنسخ الناتج تحت وتلصقه في GitHub يدوي.","err");
+  }
+}
+
+$("publish").onclick=publish;
+$("reload").onclick=()=>loadLive();
+$("gen").onclick=gen;
+$("copy").onclick=()=>{gen();if(navigator.clipboard)navigator.clipboard.writeText($("out").textContent)};
+$("dl").onclick=()=>{gen();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("out").textContent],{type:"application/json"}));a.download="config.json";a.click()};
+
+/* ---------- رفع الصور: بتتضغط وبتترفع لمجلد img في نفس المستودع ---------- */
+function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("تعذر ضغط الصورة")),"image/jpeg",0.82)};im.onerror=()=>rej(new Error("الملف ده مش صورة مقروءة"));im.src=u})}
+function blobB64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej(new Error("تعذر قراءة الملف"));r.readAsDataURL(blob)})}
+function prev(pfx){const v=$(pfx+"_img").value.trim(),el=$(pfx+"_prev");el.innerHTML="";if(/^https:\/\//i.test(v)){const i=document.createElement("img");i.src=v;i.style.cssText="max-width:100%;max-height:140px;border-radius:12px;margin-top:6px";i.onerror=()=>{el.textContent="الصورة دي مش بتفتح: ارفع صورة جديدة أو امسحها."};el.appendChild(i)}}
+function wireImg(pfx){
+  $(pfx+"_img").addEventListener("input",()=>prev(pfx));
+  $(pfx+"_clr").onclick=()=>{$(pfx+"_img").value="";$(pfx+"_file").value="";prev(pfx)};
+  $(pfx+"_file").onchange=async()=>{
+    const f=$(pfx+"_file").files[0];if(!f)return;const el=$(pfx+"_prev");
+    const token=(localStorage.getItem(LS_TOK)||"").trim();
+    if(!token){el.textContent="محتاج التوكن الأول: الصقه في خانة «حفظ ونشر مباشر» فوق واضغط «حفظ التوكن» وبعدها اختار الصورة.";$(pfx+"_file").value="";return}
+    el.textContent="بيضغط الصورة ويرفعها…";
+    try{
+      const blob=await shrink(f,900);const name="img/"+pfx+"-"+Date.now()+".jpg";
+      const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+name;
+      const r=await fetch(url,{method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:"رفع صورة من لوحة التحكم",content:await blobB64(blob),branch:BRANCH})});
+      let j={};try{j=await r.json()}catch(e){}
+      if(!r.ok)throw new Error(r.status===401||r.status===403?"التوكن مرفوض ("+r.status+")، اعمل توكن جديد بصلاحية repo":"الرفع فشل ("+r.status+") "+(j.message||""));
+      $(pfx+"_img").value="https://"+OWNER+".github.io/"+REPO+"/"+name;
+      {const i=document.createElement("img");i.src=URL.createObjectURL(blob);i.style.cssText="max-width:100%;max-height:140px;border-radius:12px;display:block;margin-top:6px";el.textContent="";el.appendChild(i);el.appendChild(document.createTextNode("اترفعت ✅ جيت هاب بياخد دقيقة–دقيقتين تظهر. دوس «حفظ ونشر» عشان الإعلان ياخدها."))}
+    }catch(e){el.textContent="مشكلة: "+e.message}
+  };
+}
+wireImg("b");wireImg("p");
+
+refreshTok();
+loadLive();
+</script>
 </body></html>

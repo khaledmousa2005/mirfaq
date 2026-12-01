@@ -150,10 +150,13 @@ document.addEventListener("DOMContentLoaded", () => {
     TABS.forEach((t) => groups[t[0]].forEach((c) => { c.classList.add("set-card"); main.appendChild(c); }));
     groups[id].forEach((c) => { c.style.display = ""; });
     // البطاقات المخفية أصلاً (مثل الأذان الأصلي في المتصفح) تبقى مخفية
-    ["voice-card", "native-alarms-card"].forEach((i) => { const e = $(i); if (e && e.dataset.hide === "1") e.style.display = "none"; });
+    ["voice-card"].forEach((i) => { const e = $(i); if (e && e.dataset.hide === "1") e.style.display = "none"; });
+    // بطاقة أذان الخلفية تظهر داخل التطبيق فقط (في المتصفح لا معنى لها)
+    const nat = $("native-alarms-card");
+    if (nat && !(window.MirfaqAndroid && window.MirfaqAndroid.isNative && window.MirfaqAndroid.isNative())) nat.style.display = "none";
     subEl.textContent = sub[id]; sessionStorage.setItem("mf.settab", id);
   };
-  ["voice-card", "native-alarms-card"].forEach((i) => { const e = $(i); if (e && getComputedStyle(e).display === "none") e.dataset.hide = "1"; });
+  ["voice-card"].forEach((i) => { const e = $(i); if (e && getComputedStyle(e).display === "none") e.dataset.hide = "1"; });
   bar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { show(b.dataset.t); window.scrollTo({ top: 0, behavior: "smooth" }); } });
   const h = (location.hash || "").replace("#", "");
   show(groups[h] ? h : (h === "loc" ? "loc" : (sessionStorage.getItem("mf.settab") || "loc")));

@@ -66,7 +66,7 @@
       if (document.getElementById("mf-banner")) return;
       const el = document.createElement("div"); el.id = "mf-banner"; el.className = "mf-banner " + (["gold", "alert"].includes(b.style) ? b.style : "");
       const img = b.image && /^https:\/\//i.test(b.image) ? b.image : null;
-      if (img) { const i = document.createElement("img"); i.src = img; i.alt = ""; i.loading = "lazy"; el.appendChild(i); }
+      if (img) { el.classList.add("has-img"); const i = document.createElement("img"); i.src = img; i.alt = ""; i.loading = "lazy"; i.onerror = () => { i.remove(); el.classList.remove("has-img"); }; el.appendChild(i); }
       const t = document.createElement("div"); t.className = "t"; t.textContent = pick(b.text); el.appendChild(t);
       const href = b.button && safeLink(b.button.link);
       if (href) { const a = document.createElement("a"); a.className = "b"; a.href = href; if (/^https/i.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; } a.textContent = pick(b.button.label) || "فتح"; el.appendChild(a); }

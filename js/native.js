@@ -36,7 +36,7 @@ function pushNativeAlarms() {
     const names = { fajr: "الفجر", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء" };
     const fut = (t) => t && t.getTime() > Date.now();
     const extra = (title, text, t, open, more) => { if (fut(t)) alarms.push(Object.assign({ name: title, title: title, text: text, time: t.getTime(), reminder: true, extra: true, open: open || "" }, more || {})); };
-    const DAYS = 5;
+    const DAYS = 10;
     const VX = s.voiceX || {};
     const vx = (k) => (s.voice && VX[k] ? { clip: "v_" + s.voice + "_" + k } : {});
     const nlog = loadLog();
@@ -134,6 +134,30 @@ function nativePermissionStatus() {
     };
 }
 
+/* تشخيص الأذان: يعرض آخر جدولة وآخر انطلاق وسجل الأحداث داخل الإعدادات */
+function renderAdhanDiag() {
+    if (!isNativeApp() || !window.MirfaqAndroid.adhanDiag) return;
+    let d = {};
+    try { d = JSON.parse(window.MirfaqAndroid.adhanDiag() || "{}"); } catch (e) { return; }
+    const el = document.getElementById("perm-sched");
+    if (!el) return;
+    const hm = (t) => t ? new Date(t).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: true }) : "—";
+    el.textContent = d.enabled === false
+        ? "متوقفة"
+        : (d.future > 0 ? (d.future + " منبه قادم، القادم " + (d.nextName || "") + " " + hm(d.nextAt)) : "مفيش منبهات مجدولة");
+    const det = document.getElementById("perm-sched-detail");
+    if (det) {
+        const bits = [];
+        bits.push("آخر جدولة: " + hm(d.lastSched));
+        bits.push("آخر انطلاق: " + (d.lastFire ? hm(d.lastFire) + " — " + (d.lastResult || "") : "ولا مرة"));
+        bits.push("نوع الجدولة: " + (d.schedExact ? "دقيقة ✓" : "تقديرية (النظام مش سامح بالدقيقة)"));
+        bits.push("صوت المنبه: " + (d.alarmVol != null ? d.alarmVol + "/" + d.alarmVolMax : "—") + (d.ringer === 0 ? " — الهاتف صامت" : ""));
+        det.textContent = bits.join(" · ");
+    }
+    const logEl = document.getElementById("diag-log");
+    if (logEl) logEl.textContent = d.log || "—";
+}
+
 /* صلوات سجّلها المستخدم من إشعار "صليت" أثناء إغلاق التطبيق */
 function drainNativeLogs() {
     if (!isNativeApp() || !window.MirfaqAndroid.takePendingLogs) return;
@@ -160,6 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("perm-exact").textContent = st.exact ? "مسموح ✓" : "غير مسموح ✗";
             document.getElementById("perm-notif").textContent = st.notifications ? "مسموح ✓" : "غير مسموح ✗";
             document.getElementById("perm-battery").textContent = st.batteryOk ? "مستثنى ✓" : "تحسين البطارية مفعّل (قد يمنع الأذان)";
+            try { renderAdhanDiag(); } catch (e) {}
         };
         document.getElementById("btn-perm-exact")?.addEventListener("click", () => {
             window.MirfaqAndroid.openExactAlarmSettings();
@@ -174,6 +199,18 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("save-settings")?.addEventListener("click", () => {
             setTimeout(pushNativeAlarms, 300);
             setTimeout(refresh, 600);
+        });
+        document.getElementById("btn-test-alarm")?.addEventListener("click", () => {
+            const ok = window.MirfaqAndroid.testAlarmIn(60);
+            const msg = document.getElementById("test-alarm-msg");
+            if (msg) {
+                msg.style.display = "";
+                msg.textContent = ok
+                    ? "تم جدولة منبه حقيقي بعد دقيقة. اقفل الشاشة أو سيبه في الخلفية، والأذان لازم يرن. لو مجاش، ابعتلي صورة من «سجل الأذان» تحت."
+                    : "مقدرتش أجدول الاختبار. جرّب تفتح صلاحية المنبهات الدقيقة فوق.";
+            }
+            setTimeout(refresh, 4000);
+            setTimeout(refresh, 75000);
         });
         refresh();
     }
