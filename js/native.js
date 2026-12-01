@@ -211,6 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
             window.MirfaqAndroid.requestNotifications();
             setTimeout(refresh, 1000);
         });
+        document.getElementById("btn-perm-oem")?.addEventListener("click", () => { try { window.MirfaqAndroid.openOemAutostart(); } catch (e) {} });
         document.getElementById("btn-perm-battery")?.addEventListener("click", () => {
             window.MirfaqAndroid.openBatterySettings();
         });
@@ -237,3 +238,30 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 window.mfPermChanged = function () { try { pushNativeAlarms(); renderAdhanDiag(); } catch (e) {} };
+
+
+/* تحذير أحمر في الصفحة الرئيسية لو في شيء يمنع الأذان من الرنين */
+(function mfAdhanWarn() {
+    if (!/index\.html$|\/$/.test(location.pathname)) return;
+    const run = () => {
+        try {
+            if (!window.MirfaqAndroid || !window.MirfaqAndroid.isNative || !window.MirfaqAndroid.isNative()) return;
+            const d = JSON.parse(window.MirfaqAndroid.adhanDiag() || "{}");
+            const bad = [];
+            if (d.enabled === false) bad.push("الأذان متوقف من الإعدادات");
+            if (d.notifOk === false) bad.push("إشعارات التطبيق مقفولة من إعدادات الموبايل");
+            if (d.future === 0) bad.push("مفيش أي منبه مجدول، افتح الإعدادات واضغط حفظ");
+            if (d.alarmVolMax > 0 && d.alarmVol === 0) bad.push("صوت المنبه على الموبايل صفر");
+            if (window.MirfaqAndroid.batteryOptimized && window.MirfaqAndroid.batteryOptimized()) bad.push("البطارية بتقيّد التطبيق: من الإعدادات اختار استثناء وفتح التشغيل التلقائي");
+            const old = document.getElementById("mf-adhan-warn"); if (old) old.remove();
+            if (!bad.length) return;
+            const main = document.querySelector("main"); if (!main) return;
+            const el = document.createElement("div"); el.id = "mf-adhan-warn";
+            el.style.cssText = "margin:10px 12px 0;padding:10px 14px;border-radius:14px;background:#8a2f2f;color:#fff;font-size:.9rem;line-height:1.7";
+            el.textContent = "⚠ الأذان ممكن ميرنش: " + bad.join(" • ");
+            el.onclick = () => { location.href = "settings.html"; };
+            main.insertBefore(el, main.firstChild);
+        } catch (e) {}
+    };
+    window.addEventListener("load", () => setTimeout(run, 1500));
+})();
