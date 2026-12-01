@@ -157,7 +157,7 @@ function renderAdhanDiag() {
     const ce = document.getElementById("perm-cfg");
     if (ce && window.mfCfgStatus) {
         const c = window.mfCfgStatus();
-        ce.textContent = c ? (c.r + " · " + new Date(c.t).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: true }) + " · نسخة الملف " + c.v + (c.x ? " · " + c.x : "") + " · " + c.w) : "لم يُحاول بعد";
+        ce.textContent = c ? (c.r + " · " + new Date(c.t).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: true }) + " · نسخة الملف " + c.v + (c.x ? " · " + c.x : "") + " · " + c.w + (c.b ? " · الإعلان الآن: " + c.b : "")) : "لم يُحاول بعد";
     }
     const logEl = document.getElementById("diag-log");
     if (logEl) logEl.textContent = d.log || "—";

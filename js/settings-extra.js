@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "<p class='cal-note'>إشعارات عادية بأذكار قصيرة، بدون إذن «العرض فوق التطبيقات».</p>" +
     "<h3>نسخ احتياطي</h3><button class='btn' id='x-bk' type='button'>نسخ بياناتي</button> <button class='btn' id='x-rs' type='button'>استعادة من نسخة</button>" +
     "<p class='cal-note'>النسخة نص تحفظه عندك (رسالة لنفسك مثلاً). كل البيانات تبقى على جهازك، ولا يُرسَل شيء لأي خادم.</p>" +
-    "<p class='cal-note'>رقم الإصدار: 3.8</p>";
+    "<p class='cal-note'>رقم الإصدار: 3.9</p>";
   anchor.parentNode.insertBefore(card, anchor);
   const $ = (id) => document.getElementById(id);
   document.getElementById("save-settings").addEventListener("click", () => {
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   $("x-bk").onclick = () => {
     const o = {}; Object.keys(localStorage).filter((k) => k.startsWith("mirfaq.")).forEach((k) => { o[k] = localStorage.getItem(k); });
-    const t = JSON.stringify({ app: "mirfaq", v: 3.8, data: o });
+    const t = JSON.stringify({ app: "mirfaq", v: 3.9, data: o });
     let ok = false; try { navigator.clipboard.writeText(t); ok = true; } catch (e) {}
     mfUI.prompt(ok ? "تم نسخ بياناتك. الصقها في مكان آمن:" : "انسخ هذا النص واحفظه:", t);
   };

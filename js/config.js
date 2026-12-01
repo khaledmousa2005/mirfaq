@@ -63,7 +63,7 @@
     const b = cfg.banner;
     if (b && b.on && b.id && inWindow(b) && page === "index.html" && main) {
       let dis = []; try { dis = JSON.parse(localStorage.getItem(DISMISS) || "[]"); } catch (e) {}
-      if (b.dismissible !== false && dis.includes(b.id)) return;
+      if (b.dismissible !== false && dis.includes(b.id)) { try { const st = JSON.parse(localStorage.getItem("mirfaq.cfgStatus") || "{}"); st.b = "مخفي: أغلقتَه بزر × من قبل"; localStorage.setItem("mirfaq.cfgStatus", JSON.stringify(st)); } catch (e) {} return; }
       if (document.getElementById("mf-banner")) return;
       const el = document.createElement("div"); el.id = "mf-banner"; el.className = "mf-banner " + (["gold", "alert"].includes(b.style) ? b.style : "");
       const img = b.image && /^https:\/\//i.test(b.image) ? b.image : null;
@@ -73,6 +73,12 @@
       if (href) { const a = document.createElement("a"); a.className = "b"; a.href = href; if (/^https/i.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; } a.textContent = pick(b.button.label) || "فتح"; el.appendChild(a); }
       if (b.dismissible !== false) { const x = document.createElement("button"); x.className = "x"; x.type = "button"; x.setAttribute("aria-label", "إغلاق"); x.textContent = "×"; x.onclick = () => { dis.push(b.id); localStorage.setItem(DISMISS, JSON.stringify(dis.slice(-30))); el.remove(); }; el.appendChild(x); }
       main.insertBefore(el, main.firstChild);
+      try { const st = JSON.parse(localStorage.getItem("mirfaq.cfgStatus") || "{}"); st.b = "ظاهر"; localStorage.setItem("mirfaq.cfgStatus", JSON.stringify(st)); } catch (e) {}
+      if (!window.__mfBannerGuard && window.MutationObserver) {
+        window.__mfBannerGuard = true;
+        let n = 0;
+        new MutationObserver(() => { if (n < 6 && !document.getElementById("mf-banner") && cfg.banner && cfg.banner.on) { let d2 = []; try { d2 = JSON.parse(localStorage.getItem(DISMISS) || "[]"); } catch (e) {} if (!d2.includes(cfg.banner.id)) { n++; show(); } } }).observe(main, { childList: true });
+      }
     }
 
     const pp = cfg.popup;
@@ -149,5 +155,6 @@
       }).finally(() => clearTimeout(to));
   }
   window.mfFetchConfig = fetchRemote;
+  window.mfResetAds = () => { ["mirfaq.bannerDismissed", "mirfaq.popupSeen", "mirfaq.updateDismissed"].forEach((k) => localStorage.removeItem(k)); };
   document.addEventListener("DOMContentLoaded", () => { setTimeout(show, 0); setTimeout(show, 400); fetchRemote(); });
 })();
