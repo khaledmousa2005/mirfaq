@@ -86,7 +86,7 @@
             تشغيل الأذان عند دخول وقت الصلاة (أثناء فتح التطبيق)
         </label>
 
-        <label style="display:flex;align-items:center;gap:8px;margin:10px 0;">
+        <label class="web-only" style="display:flex;align-items:center;gap:8px;margin:10px 0;">
             <input type="checkbox" id="set-notifications" style="width:auto;margin:0;">
             إشعارات التنبيه (تحتاج إذن المتصفح)
         </label>
@@ -260,6 +260,8 @@
         <button class="btn" id="btn-perm-battery">استثناء من تحسين البطارية</button>
         <p style="margin-top:12px">الجدولة: <strong id="perm-sched">...</strong></p>
         <p style="margin-top:6px;font-size:0.85rem;opacity:0.85" id="perm-sched-detail"></p>
+        <p style="margin-top:12px">الإشعار الدائم: <strong id="perm-ongoing" style="font-size:0.85rem;line-height:1.7;display:block">...</strong></p>
+        <p style="margin-top:12px">أخطاء الصفحات: <strong id="perm-jserr" style="font-size:0.8rem;line-height:1.7;display:block;direction:ltr;text-align:left">...</strong></p>
         <p style="margin-top:12px">لوحة التحكم (الإعلان): <strong id="perm-cfg" style="font-size:0.85rem;line-height:1.7;display:block">...</strong></p>
         <button class="btn" id="btn-cfg-now" style="margin-top:6px" onclick="window.mfFetchConfig&&mfFetchConfig();setTimeout(function(){try{renderAdhanDiag()}catch(e){}},3000)">تحديث إعدادات الإعلان الآن</button>
         <button class="btn" id="btn-ads-reset" style="margin-top:6px" onclick="window.mfResetAds&&mfResetAds();this.textContent='تم، افتح الرئيسية';">إظهار الإعلان والنافذة من جديد</button>

@@ -159,6 +159,10 @@ function renderAdhanDiag() {
         const c = window.mfCfgStatus();
         ce.textContent = c ? (c.r + " · " + new Date(c.t).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: true }) + " · نسخة الملف " + c.v + (c.x ? " · " + c.x : "") + " · " + c.w + (c.b ? " · الإعلان الآن: " + c.b : "")) : "لم يُحاول بعد";
     }
+    const og = document.getElementById("perm-ongoing");
+    if (og) og.textContent = !d.ongoingPref ? "مقفول في الإعدادات (فعّله من تبويب التذكيرات ثم احفظ)" : (d.notifOk === false ? "مفعّل لكن إشعارات التطبيق مقفولة من إعدادات الموبايل ✗" : (d.ongoingShown ? "ظاهر الآن ✓" : (d.future > 0 ? "مفعّل لكن لم يظهر بعد: افتح التطبيق مرة" : "مفيش صلاة قادمة مجدولة")));
+    const je = document.getElementById("perm-jserr");
+    if (je) { let a = []; try { a = JSON.parse(localStorage.getItem("mirfaq.jsErrors") || "[]"); } catch (e) {} je.textContent = a.length ? a.join(" | ") : "لا أخطاء ✓"; }
     const logEl = document.getElementById("diag-log");
     if (logEl) logEl.textContent = d.log || "—";
 }
@@ -176,6 +180,15 @@ function drainNativeLogs() {
 }
 document.addEventListener("DOMContentLoaded", () => {
     if (!isNativeApp()) return;
+    // لو فُقدت الإعدادات من تخزين الـ WebView نرجعها من النسخة الاحتياطية الأصلية
+    try {
+        if (!localStorage.getItem("mirfaq.settings") && window.MirfaqAndroid.loadBackup) {
+            const bk = window.MirfaqAndroid.loadBackup();
+            if (bk && bk.length > 2) { JSON.parse(bk); localStorage.setItem("mirfaq.settings", bk); location.reload(); return; }
+        } else if (localStorage.getItem("mirfaq.settings") && window.MirfaqAndroid.saveBackup) {
+            window.MirfaqAndroid.saveBackup(localStorage.getItem("mirfaq.settings"));
+        }
+    } catch (e) {}
     drainNativeLogs();
     document.body.classList.add("native-app");
     pushNativeAlarms();
@@ -202,8 +215,10 @@ document.addEventListener("DOMContentLoaded", () => {
             window.MirfaqAndroid.openBatterySettings();
         });
         document.getElementById("save-settings")?.addEventListener("click", () => {
+            setTimeout(() => { try { if (!window.MirfaqAndroid.notificationsGranted()) window.MirfaqAndroid.requestNotifications(); } catch (e) {} }, 700);
             setTimeout(pushNativeAlarms, 300);
-            setTimeout(refresh, 600);
+            setTimeout(() => { try { window.MirfaqAndroid.refreshOngoing(); } catch (e) {} }, 900);
+            setTimeout(refresh, 1200);
         });
         document.getElementById("btn-test-alarm")?.addEventListener("click", () => {
             const ok = window.MirfaqAndroid.testAlarmIn(60);
@@ -220,3 +235,5 @@ document.addEventListener("DOMContentLoaded", () => {
         refresh();
     }
 });
+
+window.mfPermChanged = function () { try { pushNativeAlarms(); renderAdhanDiag(); } catch (e) {} };

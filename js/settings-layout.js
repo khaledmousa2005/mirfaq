@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sv = document.createElement("div"); sv.className = "set-save";
   sv.innerHTML = "<button class='btn' id='set-save-btn' type='button'>حفظ الإعدادات</button><span id='set-save-msg' aria-live='polite'></span>";
   document.body.appendChild(sv);
-  $("set-save-btn").onclick = () => { $("save-settings").click(); $("set-save-msg").textContent = "تم الحفظ"; setTimeout(() => { $("set-save-msg").textContent = ""; }, 2200); };
+  $("set-save-btn").onclick = () => { window.__mfSaveErr = null; $("save-settings").click(); setTimeout(() => { let ok = !window.__mfSaveErr; try { const x = JSON.parse(localStorage.getItem("mirfaq.settings") || "null"); if (!x) ok = false; } catch (e) { ok = false; } $("set-save-msg").textContent = ok ? "تم الحفظ ✓" : ("تعذّر الحفظ: " + (window.__mfSaveErr || "لا توجد بيانات محفوظة")); setTimeout(() => { $("set-save-msg").textContent = ""; }, 4000); }, 350); };
   if (window.mfApply) mfApply(main);
   if (window.mfUIScan) window.mfUIScan();
   main.querySelectorAll("[data-icon]").forEach((el) => { if (!el.firstChild) el.innerHTML = mirfaqIcon(el.dataset.icon, el.dataset.iconSize ? Number(el.dataset.iconSize) : 20); });

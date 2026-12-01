@@ -140,8 +140,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     stopBtn.addEventListener("click", () => { if (isNativeApp()) { try { window.MirfaqAndroid.stopAdhan(); } catch (e) {} } stopAdhan(); });
 
-    saveBtn.addEventListener("click", () => {
+    saveBtn.addEventListener("click", () => { try { doSave(); } catch (e) { window.__mfSaveErr = "خطأ أثناء الحفظ: " + (e && e.message); try { msg.textContent = window.__mfSaveErr; msg.style.display = "block"; } catch (x) {} } });
+    function doSave() {
         const ns = loadSettings();
+        const prevCity = ns.cityIndex;
         ns.cityIndex = Number(citySelect.value);
         ns.method = methodSelect.value;
         ns.madhab = madhabSelect.value;
@@ -206,17 +208,22 @@ document.addEventListener("DOMContentLoaded", () => {
             ns.customLon = null;
             ns.customName = null; ns.customAcc = null; ns.customAt = null; ns.locSrc = "city";
         }
+        // اختيار مدينة مختلفة يلغي الموقع المحفوظ من GPS (كان يتجاهل المدينة الجديدة)
+        if (ns.cityIndex !== prevCity && ns.locSrc !== "manual" && !(lat !== ns.customLat && !isNaN(lat))) {
+            ns.customLat = null; ns.customLon = null; ns.customName = null; ns.customAcc = null; ns.customAt = null; ns.locSrc = "city";
+        }
         saveSettings(ns);
-        if (typeof pushNativeAlarms === 'function') pushNativeAlarms();
+        try { if (typeof pushNativeAlarms === 'function') pushNativeAlarms(); } catch (e) { window.__mfSaveErr = window.__mfSaveErr || ("تم الحفظ لكن جدولة المنبهات فشلت: " + (e && e.message)); }
 
         if (ns.notifications && "Notification" in window && Notification.permission !== "granted") {
             Notification.requestPermission();
         }
 
         document.body.classList.toggle("dark", ns.theme === "dark");
+        msg.textContent = window.__mfSaveErr ? ("تعذّر الحفظ: " + window.__mfSaveErr) : "تم الحفظ ✓";
         msg.style.display = "block";
-        setTimeout(() => { msg.style.display = "none"; }, 2500);
-    });
+        setTimeout(() => { msg.style.display = "none"; }, 3500);
+    }
 
     const sb2 = document.getElementById("save-settings-2"); if (sb2) sb2.addEventListener("click", () => saveBtn.click());
     resetBtn.addEventListener("click", async () => {

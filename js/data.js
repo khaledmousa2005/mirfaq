@@ -281,8 +281,25 @@ function loadSettings() {
 }
 
 function saveSettings(s) {
-    localStorage.setItem("mirfaq.settings", JSON.stringify(s));
+    const str = JSON.stringify(s);
+    window.__mfSaveErr = null;
+    try {
+        localStorage.setItem("mirfaq.settings", str);
+        // قراءة عكسية للتأكد أن الحفظ تم فعلاً
+        if (localStorage.getItem("mirfaq.settings") !== str) window.__mfSaveErr = "لم يثبت الحفظ في تخزين الجهاز";
+    } catch (e) { window.__mfSaveErr = "تخزين الجهاز ممتلئ أو مقفول (" + (e && e.name) + ")"; }
+    // نسخة احتياطية في ذاكرة التطبيق نفسه (خارج الـ WebView)
+    try { if (window.MirfaqAndroid && window.MirfaqAndroid.saveBackup) window.MirfaqAndroid.saveBackup(str); } catch (e) {}
+    return !window.__mfSaveErr;
 }
+/* سجل أخطاء الصفحات لعرضها في تشخيص الإعدادات */
+window.addEventListener("error", (ev) => {
+    try {
+        const a = JSON.parse(localStorage.getItem("mirfaq.jsErrors") || "[]");
+        a.unshift(new Date().toLocaleTimeString("en-GB") + " " + String(ev.message || "").slice(0, 90) + " @" + String(ev.filename || "").split("/").pop() + ":" + (ev.lineno || 0));
+        localStorage.setItem("mirfaq.jsErrors", JSON.stringify(a.slice(0, 8)));
+    } catch (e) {}
+});
 
 function getLocation() {
     const s = loadSettings();

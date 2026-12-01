@@ -724,3 +724,4 @@ body.dark .header-buttons button.active-mode { background: linear-gradient(135de
     .top-bar { padding: 10px !important; }
     .more-panel { grid-template-columns: repeat(4, 1fr); max-height: 90vh; }
 }
+.native-app .web-only{display:none!important}

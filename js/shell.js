@@ -73,7 +73,7 @@
                 '<a href="mailto:elkhaledtech@gmail.com">البريد</a></div>' +
                 '<a class="mf-f-donate" id="mf-f-donate" href="donate.html">' + mirfaqIcon("hands", 20) + ' الصدقة والتبرع</a>' +
                 '<p class="mf-f-note">خالص لوجه الله، بلا إعلانات، وبياناتك تبقى على جهازك.</p>' +
-                '<p class="mf-f-copy">&copy; 2026 الخالد تك &middot; مِرفاق 3.9 &middot; <a href="about.html">عن مِرفاق</a> &middot; <a href="help.html">مساعدة</a></p>';
+                '<p class="mf-f-copy">&copy; 2026 الخالد تك &middot; مِرفاق 4.0 &middot; <a href="about.html">عن مِرفاق</a> &middot; <a href="help.html">مساعدة</a></p>';
             const tb = document.querySelector(".tabbar");
             document.body.insertBefore(ft, tb || null);
         }
