@@ -1,0 +1,59 @@
+/* ---------------------------
+   حركات وأنيميشن
+---------------------------- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes popStar {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 8px 18px rgba(39,174,96,0.25); }
+    50% { box-shadow: 0 8px 18px rgba(39,174,96,0.55); }
+}
+
+/* دخول ناعم للأقسام */
+.dashboard-main > section,
+.page-main > .card,
+.tasbih-main > * {
+    animation: slideUp 0.5s ease both;
+}
+
+/* الكارت النشط (الصلاة القادمة) */
+.prayer-card.next {
+    border: 2px solid #27ae60;
+    animation: glow 2.5s infinite;
+}
+
+/* نبض لدائرة السبحة عند إتمام الهدف */
+.tasbih-circle.completed {
+    animation: pulse 0.6s ease 3;
+}
+
+/* تقليل الحركة لمن يفضل ذلك */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

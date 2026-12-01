@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - ملفي</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+<div class="card prof-card"><div class="prof-av" id="p-av"></div><div class="prof-info"><strong id="p-name"></strong><small id="p-rank"></small><div class="bar"><i id="p-bar"></i></div><small id="p-pts"></small></div></div>
+<div class="card"><h2><i data-icon="gear"></i> بياناتي</h2>
+<label for="p-in">الاسم (يبقى على جهازك فقط)</label><input id="p-in" class="names-q" maxlength="30" placeholder="اسمك">
+<label>الصورة الرمزية</label><div class="av-pick" id="p-picks"></div>
+<button class="btn" id="p-save" type="button">حفظ</button> <span id="p-ok" style="display:none;color:#27ae60;font-weight:700">تم الحفظ</span></div>
+<div class="card"><h2><i data-icon="check"></i> أهدافي اليومية</h2>
+<label for="g-pr">صلوات الفرض في اليوم</label><input id="g-pr" class="names-q" type="number" min="1" max="5" value="5">
+<label for="g-ts">عدد التسبيحات في اليوم</label><input id="g-ts" class="names-q" type="number" min="0" max="5000" step="10" value="100">
+<p id="g-today" class="cal-note"></p>
+<button class="btn" id="g-save" type="button">حفظ الأهداف</button></div>
+<div class="card"><h2><i data-icon="book"></i> نسخة احتياطية</h2>
+<p class="cal-note">كل بياناتك على جهازك فقط. صدّر نسخة في ملف لتحفظها أو لتنقلها لهاتف آخر، واستوردها عند الحاجة. الاستيراد يستبدل البيانات الحالية.</p>
+<button class="btn" id="b-exp" type="button">تصدير نسخة احتياطية</button>
+<label class="btn neutral" style="display:inline-block;cursor:pointer">استيراد نسخة<input id="b-imp" type="file" accept="application/json,.json" style="display:none"></label>
+<p id="b-msg" class="cal-note"></p></div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/points.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/profile.js"></script>
+</body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - بطاقات التهنئة</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+<div class="card"><h2><i data-icon="gem"></i> بطاقات التهنئة</h2>
+<p class="cal-note">صمّم بطاقة بتصميم مِرفاق وشاركها. الصورة تُنشأ على جهازك.</p>
+<canvas id="c-card" width="1080" height="1080" style="width:100%;max-width:420px;border-radius:18px;display:block;margin:0 auto 10px"></canvas>
+<label for="c-pre">العبارة:</label><select id="c-pre" class="names-q"></select>
+<label for="c-txt">أو اكتب عبارتك:</label><textarea id="c-txt" class="names-q" rows="2" maxlength="140"></textarea>
+<label for="c-sty">التصميم:</label><select id="c-sty" class="names-q"><option value="0">زمردي وذهبي</option><option value="1">عاجي</option><option value="2">ليلي</option></select>
+<div class="k-btns"><button class="btn" id="c-share" type="button">مشاركة</button><button class="btn neutral" id="c-save" type="button">حفظ الصورة</button></div></div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cards.js"></script>
+</body></html>

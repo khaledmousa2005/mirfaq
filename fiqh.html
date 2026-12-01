@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - تعلّم فقه الصلاة</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+
+    <div class="card">
+        <h2><i data-icon="clock"></i> لماذا هذا الوقت الآن؟</h2>
+        <div class="counter-row"><span class="label">الفجر</span><span>طلوع الفجر الصادق (البياض المعترض في الأفق)</span></div>
+        <div class="counter-row"><span class="label">الظهر</span><span>زوال الشمس عن وسط السماء</span></div>
+        <div class="counter-row"><span class="label">العصر</span><span>صيرورة ظل الشيء مثله (ومثليه عند الحنفية)</span></div>
+        <div class="counter-row"><span class="label">المغرب</span><span>غروب الشمس كاملة</span></div>
+        <div class="counter-row"><span class="label">العشاء</span><span>غياب الشفق الأحمر (زاوية تختلف باختلاف طرق الحساب)</span></div>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="book"></i> طرق حساب المواقيت ببساطة</h2>
+        <p style="font-size:0.95rem;">
+            تختلف الجهات في زاوية انخفاض الشمس التي تُحسب بها بداية الفجر والعشاء، فتختلف الدقائق قليلاً:
+        </p>
+        <div class="counter-row"><span class="label">الهيئة المصرية العامة للمساحة</span><span>الفجر 19.5° — العشاء 17.5°</span></div>
+        <div class="counter-row"><span class="label">رابطة العالم الإسلامي</span><span>الفجر 18° — العشاء 17°</span></div>
+        <div class="counter-row"><span class="label">أم القرى (مكة)</span><span>الفجر 18.5° — العشاء بعد المغرب بـ90 دقيقة (120 في رمضان)</span></div>
+        <div class="counter-row"><span class="label">جامعة كراتشي</span><span>الفجر 18° — العشاء 18°</span></div>
+        <p style="font-size:0.9rem;margin-top:8px;">
+            الفرق غالباً دقائق معدودة. الأفضل اتباع التوقيت المعتمد في بلدك ومسجدك.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="info"></i> أوقات النهي اليوم</h2>
+        <p style="font-size:0.95rem;margin-bottom:8px;">لا تُصلى فيها النافلة المطلقة (بعد أداء الفريضة) عند الجمهور:</p>
+        <p id="nahi-times" style="text-align:center;font-size:1.05rem;"></p>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="gear"></i> مصحح الأخطاء الشائعة</h2>
+        <div class="azkar-group">
+            <h3>في الركوع</h3>
+            <p>المأموم يسبح ولا يُطيل؛ يجعل ظهره مستوياً ولا يرفع رأسه ولا يخفضها.</p>
+        </div>
+        <div class="azkar-group">
+            <h3>في السجود</h3>
+            <p>السجود على سبعة أعظم: الجبهة والأنف، اليدان، الركبتان، وأطراف القدمين. يُمكّن جبهته وأنفه من الأرض، ولا يبسط ذراعيه بسط الكلب، ويجافي مرفقيه عن جنبيه.</p>
+        </div>
+        <div class="azkar-group">
+            <h3>المسبوق</h3>
+            <p>من أدرك ركعة من صلاة الجمعة فقد أدرك الجمعة، ويُضيف إليها أخرى. ومن أدرك الركوع مع الإمام قبل رفعه منه فقد أدرك الركعة عند الجمهور.</p>
+        </div>
+        <div class="azkar-group">
+            <h3>متابعة الإمام</h3>
+            <p>لا يسبق المأموم إمامه بتكبيرة الإحرام ولا بالسلام؛ قال ﷺ: «إنما جُعل الإمام ليُؤتم به».</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="book"></i> قاموس ألفاظ الصلاة</h2>
+        <div class="counter-row"><span class="label">دعاء الاستفتاح</span><span>«سبحانك اللهم وبحمدك...» دعاء افتتاح الصلاة بعد التكبير</span></div>
+        <div class="counter-row"><span class="label">التحيات</span><span>التشهد: تحيات مباركات لله، والسلام على النبي ﷺ</span></div>
+        <div class="counter-row"><span class="label">الصلاة الإبراهيمية</span><span>الصلاة على النبي ﷺ في التشهد الأخير</span></div>
+        <div class="counter-row"><span class="label">التعوذ</span><span>الاستعاذة بالله من الشيطان الرجيم قبل القراءة</span></div>
+        <div class="counter-row"><span class="label">سجود السهو</span><span>سجدتان لجبر الزيادة أو النقص أو الشك في الصلاة</span></div>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="mosque"></i> صلوات خاصة</h2>
+        <div class="counter-row"><span class="label">الجمعة</span><span>ركعتان بعد الخطبة، وتجب على الرجل المكلف المقيم</span></div>
+        <div class="counter-row"><span class="label">العيدان</span><span>ركعتان بعد الشروق بارتفاع الشمس قيد رمح، بتكبيرات زوائد</span></div>
+        <div class="counter-row"><span class="label">الكسوف والخسوف</span><span>صلاة الكسوف ركعتان تُصلى جماعة عند الآية</span></div>
+        <div class="counter-row"><span class="label">الجنازة</span><span>أربع تكبيرات قياماً بلا ركوع ولا سجود</span></div>
+        <div class="counter-row"><span class="label">الاستسقاء</span><span>صلاة ودعاء عند الجفاف وقلة المطر</span></div>
+    </div>
+
+    <p style="text-align:center;font-size:0.9rem;opacity:0.75;">
+        هذا المحتوى للتعليم العام المبسط، وعند الخلاف الفقهي أو الحالات الخاصة يُرجع لأهل العلم.
+    </p>
+
+</main>
+
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const { times } = getCurrentAndNext();
+    document.getElementById("nahi-times").innerHTML =
+        "من بعد صلاة الصبح إلى الشروق (" + formatTime(times.sunrise) + ")<br>" +
+        "عند الزوال قبيل الظهر بدقائق (" + formatTime(new Date(times.dhuhr.getTime() - 10 * 60000)) + " - " + formatTime(times.dhuhr) + ")<br>" +
+        "من العصر (" + formatTime(times.asr) + ") إلى المغرب (" + formatTime(times.maghrib) + ")";
+});
+</script>
+
+
+
+</body>
+</html>

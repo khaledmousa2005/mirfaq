@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - الأذكار الكاملة</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/azkar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html" class="active">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<section class="az-cats" aria-label="تصنيفات الأذكار">
+    <button type="button" class="az-cat" data-t="morning"><i data-icon="sun"></i><b>أذكار الصباح</b></button>
+    <button type="button" class="az-cat" data-t="evening"><i data-icon="moon"></i><b>أذكار المساء</b></button>
+    <button type="button" class="az-cat" data-t="after-prayer"><i data-icon="mosque"></i><b>أذكار بعد الصلاة</b></button>
+    <button type="button" class="az-cat" data-t="sleep"><i data-icon="bell"></i><b>النوم والاستيقاظ</b></button>
+    <button type="button" class="az-cat" data-t="tasbeeh"><i data-icon="beads"></i><b>التسبيح والاستغفار</b></button>
+    <button type="button" class="az-cat" data-t="all"><i data-icon="book"></i><b>كل الأذكار</b></button>
+</section>
+
+<section class="azkar-search">
+    <h2>ابحث عن ذكر معين</h2>
+    <input type="text" id="search-input" placeholder="اكتب كلمة للبحث...">
+
+    <label for="filter-select">فلتر حسب النوع:</label>
+    <select id="filter-select">
+        <option value="all">الكل</option>
+        <option value="after-prayer">أذكار بعد الصلاة</option>
+        <option value="morning">أذكار الصباح</option>
+        <option value="evening">أذكار المساء</option>
+        <option value="tasbeeh">التسبيح والاستغفار</option>
+        <option value="sleep">النوم والاستيقاظ</option>
+    </select>
+    <p id="no-results" style="display:none;text-align:center;padding:10px;">لا توجد نتائج مطابقة</p>
+</section>
+
+<section class="azkar-after-prayer" data-azkar-type="after-prayer">
+    <h2>أذكار بعد الصلاة المفروضة</h2>
+    <ul class="azkar-list">
+        <li><strong>أستغفر الله</strong> - 3 مرات</li>
+        <li><strong>اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام</strong> - 1 مرة</li>
+        <li><strong>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير. اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد</strong> - 1 مرة</li>
+        <li><strong>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، لا حول ولا قوة إلا بالله، لا إله إلا الله، ولا نعبد إلا إياه، له النعمة وله الفضل وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كره الكافرون</strong> - 1 مرة</li>
+        <li><strong>سبحان الله، والحمد لله، والله أكبر</strong> - 33 مرة</li>
+        <li><strong>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير</strong> - 1 مرة</li>
+        <li>
+            <strong>بسم الله الرحمن الرحيم</strong>
+            <br>قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدُ، وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ.
+            <br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ.
+            <br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَٰهِ النَّاسِ، مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَالنَّاسِ - ثلاث مرات بعد الفجر والمغرب، ومرة بعد باقي الصلوات
+        </li>
+        <li>
+            <strong>أعوذ بالله من الشيطان الرجيم</strong> - 1 مرة
+            <br>اللّهُ لا إِلـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لا تأخذه سنة ولا نوم، له ما في السماوات وما في الأرض، من ذا الذي يشفع عنده إلا بإذنه، يعلم ما بين أيديهم وما خلفهم، ولا يحيطون بشيء من علمه إلا بما شاء، وسع كرسيه السماوات والأرض، ولا يؤوده حفظهما، وهو العلي العظيم. [آية الكرسي - البقرة 255]
+        </li>
+        <li>
+            <strong>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، يحيي ويميت وهو على كل شيء قدير</strong> - 10 مرات بعد المغرب والصبح
+        </li>
+        <li>
+            <strong>اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً</strong> - بعد صلاة الفجر 1 مرة
+        </li>
+        <li>
+            <strong>اللهم أجرني من النار</strong> - بعد صلاة الصبح والمغرب 7 مرات
+        </li>
+        <li>
+            <strong>اللهم أعني على ذكرك وشكرك وحسن عبادتك</strong> - 1 مرة
+        </li>
+    </ul>
+</section>
+
+<section class="morning-azkar" data-azkar-type="morning">
+    <h2>أذكار الصباح</h2>
+
+    <div class="azkar-group">
+        <h3>القرآن الكريم</h3>
+        <p>آية الكرسي: "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ..." (مرة واحدة ليكون حرزاً من الجن حتى يمسي)</p>
+        <p>سورة الإخلاص والمعوذتين: (ثلاث مرات؛ تكفي المرء من كل شيء)</p>
+    </div>
+
+    <div class="azkar-group">
+        <h3>سيد الاستغفار</h3>
+        <p>"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت" (مرة واحدة)</p>
+    </div>
+
+    <div class="azkar-group">
+        <h3>أذكار مأثورة (مرة واحدة)</h3>
+        <p>أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.</p>
+        <p>أصبحنا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد ﷺ.</p>
+        <p>اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.</p>
+    </div>
+
+    <div class="azkar-group">
+        <h3>أذكار مكررة للتحصين والبركة</h3>
+        <p>بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (3 مرات)</p>
+        <p>رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً (3 مرات)</p>
+        <p>حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم (7 مرات)</p>
+        <p>يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين (مرة واحدة)</p>
+        <p>سبحان الله وبحمده: عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته (3 مرات)</p>
+    </div>
+
+    <div class="azkar-group" data-azkar-type="tasbeeh">
+        <h3>التسبيح والاستغفار</h3>
+        <p>سبحان الله وبحمده (100 مرة)؛ تُحط بها الخطايا</p>
+        <p>لا إله إلا الله وحده لا شريك له... (100 مرة)؛ حرز من الشيطان ومئة حسنة</p>
+        <p>أستغفر الله وأتوب إليه (100 مرة)</p>
+    </div>
+</section>
+
+<section class="evening-azkar" data-azkar-type="evening">
+    <h2>أذكار المساء</h2>
+
+    <div class="azkar-group">
+        <h3>القرآن الكريم</h3>
+        <p>آية الكرسي: "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ..." (مرة واحدة ليكون حرزاً من الجن حتى يصبح)</p>
+        <p>سورة الإخلاص والمعوذتين: (ثلاث مرات؛ تكفي المرء من كل شيء)</p>
+    </div>
+
+    <div class="azkar-group">
+        <h3>أذكار الحماية والتحصين</h3>
+        <p>أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير (مرة واحدة)</p>
+        <p>اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير (مرة واحدة)</p>
+        <p>بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (3 مرات)</p>
+        <p>رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً (3 مرات)</p>
+        <p>حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم (7 مرات)</p>
+        <p>يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين (مرة واحدة)</p>
+    </div>
+
+    <div class="azkar-group" data-azkar-type="tasbeeh">
+        <h3>التسبيح والاستغفار</h3>
+        <p>سبحان الله وبحمده (100 مرة)؛ تُحط بها الخطايا</p>
+        <p>لا إله إلا الله وحده لا شريك له... (100 مرة)؛ حرز من الشيطان ومئة حسنة</p>
+        <p>أستغفر الله وأتوب إليه (100 مرة)</p>
+    </div>
+
+    <div class="azkar-group">
+        <h3>دعاء قبل النوم</h3>
+        <p>اللّهـمّ باسمك أموت وأحيا (مرة واحدة)</p>
+        <p>اللّهـمّ أحفظني من بين يدي ومن خلفي وعن يميني وعن شمالي ومن فوقي وأعوذ بعظمتك أن أغتال من تحتي (مرة واحدة)</p>
+        <p>اللّهـمّ قني عذابك يوم تبعث عبادك (مرة واحدة)</p>
+    </div>
+</section>
+
+<section class="sleep-azkar" data-azkar-type="sleep">
+    <h2>أذكار النوم والاستيقاظ</h2>
+    <ul class="azkar-list">
+        <li><strong>عند النوم:</strong> يجمع كفّيه ثم ينفث فيهما ويقرأ: <span class="qv" data-q="112:1-4"></span> <span class="qv" data-q="113:1-5"></span> <span class="qv" data-q="114:1-6"></span> ثم يمسح بهما ما استطاع من جسده، يبدأ برأسه ووجهه وما أقبل من جسده، <em>3 مرات</em> (رواه البخاري).</li>
+        <li><strong>آية الكرسي</strong> عند النوم، فلا يزال عليه من الله حافظ (رواه البخاري): <span class="qv" data-q="2:255"></span></li>
+        <li><strong>آخر آيتين من سورة البقرة</strong> «من قرأهما في ليلة كفتاه» (متفق عليه): <span class="qv" data-q="2:285-286"></span></li>
+        <li><strong>«باسمِكَ اللهمَّ أموتُ وأحيا»</strong> (رواه البخاري).</li>
+        <li><strong>«اللهمَّ قِني عذابَكَ يومَ تبعثُ عبادَك»</strong> - 3 مرات، ويضع يده اليمنى تحت خده (رواه أبو داود والترمذي).</li>
+        <li><strong>عند الاستيقاظ:</strong> «الحمدُ للهِ الذي أحيانا بعدَ ما أماتَنا وإليهِ النُّشور» (رواه البخاري).</li>
+    </ul>
+</section>
+
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/azkar.js"></script>
+<script src="js/azkar-cats.js"></script>
+
+
+
+</body>
+</html>

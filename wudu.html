@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - الوضوء والمسح على الخفين</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+    <div class="card" style="text-align:center;">
+        <h2><i data-icon="drop"></i> سجل الوضوء</h2>
+        <p id="wudu-status" style="font-size:1.15rem;margin:10px 0;"></p>
+        <button class="btn" id="wudu-now">توضأت الآن</button>
+        <button class="btn neutral" id="wudu-broken" style="margin-top:8px;">انتقض وضوئي</button>
+    </div>
+
+    <div class="card" style="text-align:center;">
+        <h2><i data-icon="drop"></i> المسح على الخفين</h2>
+        <p style="font-size:0.95rem;margin-bottom:10px;">
+            المدة: يوم وليلة (24 ساعة) للمقيم، وثلاثة أيام بلياليهن (72 ساعة) للمسافر — تبدأ من أول مسح بعد الحدث.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn" id="khuff-start-resident">بدأت المسح (مقيم)</button>
+            <button class="btn warn" id="khuff-start-traveler">بدأت المسح (مسافر)</button>
+            <button class="btn neutral" id="khuff-stop">إنهاء</button>
+        </div>
+        <p id="khuff-status" style="font-size:1.15rem;font-weight:700;margin-top:14px;"></p>
+    </div>
+
+    <div class="card">
+        <h2>تذكير: نواقض الوضوء</h2>
+        <p style="font-size:0.95rem;">
+            الخارج من السبيلين، والنوم المستغرق، وغيرها مما قرره الفقهاء.
+            عند الشك أو التفصيل راجع أهل العلم في بلدك.
+        </p>
+    </div>
+</main>
+
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const KEY = "mirfaq.wudu";
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
+    const save = (o) => localStorage.setItem(KEY, JSON.stringify(o));
+
+    function render() {
+        const st = load();
+        const ws = document.getElementById("wudu-status");
+        if (st.lastWudu) {
+            const d = new Date(st.lastWudu);
+            ws.innerHTML = "آخر وضوء مسجل: <strong>" + d.toLocaleTimeString("ar-EG") + " " + d.toLocaleDateString("ar-EG") + "</strong>" +
+                (st.broken ? " — <span style='color:#c0392b'>انتقض، جدد وضوءك</span>" : "");
+        } else {
+            ws.textContent = "لم تسجل وضوءاً بعد";
+        }
+
+        const ks = document.getElementById("khuff-status");
+        if (st.khuffEnd && st.khuffEnd > Date.now()) {
+            const left = st.khuffEnd - Date.now();
+            const h = Math.floor(left / 3600000), m = Math.floor((left % 3600000) / 60000);
+            ks.innerHTML = "متبقي على انتهاء مدة المسح: <strong>" + arDigits(h) + "س " + arDigits(m) + "د</strong>";
+        } else if (st.khuffEnd) {
+            ks.innerHTML = "<span style='color:#c0392b'>انتهت مدة المسح — اخلع الخفين وتوضأ</span>";
+        } else {
+            ks.textContent = "";
+        }
+    }
+
+    document.getElementById("wudu-now").addEventListener("click", () => {
+        const st = load(); st.lastWudu = Date.now(); st.broken = false; save(st); render();
+    });
+    document.getElementById("wudu-broken").addEventListener("click", () => {
+        const st = load(); st.broken = true; save(st); render();
+    });
+    document.getElementById("khuff-start-resident").addEventListener("click", () => {
+        const st = load(); st.khuffEnd = Date.now() + 24 * 3600000; save(st); render();
+    });
+    document.getElementById("khuff-start-traveler").addEventListener("click", () => {
+        const st = load(); st.khuffEnd = Date.now() + 72 * 3600000; save(st); render();
+    });
+    document.getElementById("khuff-stop").addEventListener("click", () => {
+        const st = load(); delete st.khuffEnd; save(st); render();
+    });
+
+    render();
+    setInterval(render, 60000);
+});
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - السبحة الإلكترونية</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html" class="active">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="tasbih-main">
+    <div class="card" style="text-align:center;">
+        <h2>السبحة الإلكترونية</h2>
+        <p style="margin-bottom:15px;">اضغط على الدائرة للتسبيح</p>
+
+        <div class="tasbih-circle" id="tasbih-circle">
+            <div class="dhikr" id="tasbih-dhikr">سُبْحَانَ الله</div>
+            <div class="count" id="tasbih-count">0</div>
+        </div>
+
+        <p id="tasbih-goal" class="cal-note" style="margin-top:12px"></p>
+        <div class="progress-bar" style="margin-top:8px;">
+            <div class="fill" id="tasbih-progress" style="width:0%"></div>
+        </div>
+
+        <div class="tasbih-info" style="margin-top:14px;">
+            <div class="box">
+                <div class="num" id="tasbih-total">0</div>
+                <div>إجمالي التسبيحات</div>
+            </div>
+            <div class="box">
+                <div class="num" id="tasbih-rounds">0</div>
+                <div>جولات مكتملة</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>الإعدادات</h2>
+        <label for="tasbih-dhikr-select">اختر الذكر:</label>
+        <select id="tasbih-dhikr-select"></select>
+
+        <label for="tasbih-target">الهدف لكل جولة:</label>
+        <select id="tasbih-target">
+            <option value="33">33</option>
+            <option value="100">100</option>
+            <option value="1000">1000</option>
+        </select>
+
+        <label for="tasbih-custom">هدف مخصص (عدد):</label>
+        <input type="number" id="tasbih-custom" min="1" max="100000" inputmode="numeric">
+
+        <label for="tasbih-mode">الوضع:</label>
+        <select id="tasbih-mode">
+            <option value="single">ذكر واحد</option>
+            <option value="seq">تسبيح ما بعد الصلاة (33 سبحان الله، 33 الحمد لله، 34 الله أكبر)</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:8px;margin:10px 0;"><input type="checkbox" id="tasbih-haptic" style="width:auto;margin:0;"> اهتزاز عند كل تسبيحة</label>
+        <p class="cal-note">في تطبيق أندرويد يمكنك العدّ بأزرار الصوت (يُغلق من الإعدادات).</p>
+        <button class="btn neutral" id="tasbih-undo" type="button" style="margin-top:6px;">تراجع عن آخر تسبيحة</button>
+        <button class="btn danger" id="tasbih-reset" style="margin-top:10px;">تصفير الجولة الحالية</button>
+    </div>
+</main>
+
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/tasbih.js"></script>
+
+
+
+</body>
+</html>

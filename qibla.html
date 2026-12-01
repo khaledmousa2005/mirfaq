@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - اتجاه القبلة</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+<div class="card" style="text-align:center">
+<h2><i data-icon="kaaba"></i> اتجاه القبلة</h2>
+<div class="qibla-dial"><div class="kaaba"><i data-icon="kaaba" data-icon-size="48"></i></div>
+<div class="arrow" id="qibla-arrow"></div><div class="north">N</div></div>
+<p id="qibla-deg" style="margin-top:10px;font-weight:700;"></p>
+<p id="qibla-city" class="cal-note"></p>
+<button id="qibla-compass-btn" class="btn small" style="margin-top:8px;">استخدم بوصلة الهاتف</button>
+<p class="cal-note">الدرجة محسوبة من موقعك المحفوظ في الإعدادات بالنسبة للشمال الحقيقي. بوصلة الهاتف تحتاج حساساً مغناطيسياً ومعايرة (حرّك الهاتف على شكل 8) وقد تتأثر بالمعادن القريبة. للتأكد قارنها بمحراب مسجد قريب.</p></div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/qibla-page.js"></script>
+</body>
+</html>

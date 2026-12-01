@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - المصحف</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+<style>@font-face{font-family:"Amiri Quran";src:url(fonts/amiri-quran.ttf) format("truetype");font-display:swap}</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+<div id="q-list-view"><div class="card"><h2><i data-icon="quran"></i> المصحف الشريف</h2>
+<div id="q-resume" style="display:none" class="q-resume"></div>
+<input id="q-search" class="names-q" type="search" placeholder="ابحث عن سورة أو كلمة في الآيات" aria-label="بحث">
+<div id="q-results"></div><div id="q-surahs" class="q-surahs"></div>
+<p class="cal-note">نص المصحف (الرسم العثماني) من مشروع <a href="https://tanzil.net" target="_blank" rel="noopener">تنزيل Tanzil</a> برخصة Creative Commons Attribution 3.0، منقول حرفياً دون أي تعديل. للتحقق من التحديثات: <a href="https://tanzil.net/updates/" target="_blank" rel="noopener">tanzil.net/updates</a>. خط Amiri Quran برخصة SIL OFL. عند وجود أي خطأ يُرجى مراجعة مصحف مطبوع موثوق.</p></div></div>
+<div id="q-read-view" style="display:none"><div class="card q-card">
+<div class="q-bar"><button class="btn small" id="q-back" type="button">← السور</button><strong id="q-title"></strong><span><button class="btn small" id="q-minus" type="button" aria-label="تصغير">A-</button> <button class="btn small" id="q-plus" type="button" aria-label="تكبير">A+</button></span></div>
+<div id="q-basmala" class="q-basmala"></div><div id="q-text" class="q-text" dir="rtl"></div>
+<div class="q-nav"><button class="btn small" id="q-prev" type="button">السورة السابقة</button><button class="btn small" id="q-next" type="button">السورة التالية</button></div>
+<p class="cal-note">اضغط على أي آية لحفظ علامة "آخر قراءة". مصدر النص: Tanzil Project — tanzil.net (CC BY 3.0).</p></div></div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/quran-surahs.js"></script>
+<script src="js/quran.js"></script>
+</body></html>

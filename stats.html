@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - الإحصائيات</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+    <div class="card rank-card" id="rank-card">
+        <div class="rank-head">
+            <div class="rank-badge" id="rank-icon"></div>
+            <div style="flex:1">
+                <div class="rank-sub">مرتبتك</div>
+                <div class="rank-title" id="rank-title">بداية الطريق</div>
+            </div>
+            <div style="text-align:end">
+                <div class="rank-points" id="rank-points">0</div>
+                <div class="rank-sub">نقطة</div>
+            </div>
+        </div>
+        <div class="rank-bar"><div id="rank-bar-fill" style="width:0%"></div></div>
+        <div class="rank-next"><span id="rank-next-label">المرتبة التالية</span><span id="rank-to-next"></span></div>
+        <div class="rank-ladder" id="rank-ladder"></div>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="chart"></i> من أين جاءت النقاط</h2>
+        <div class="breakdown" id="points-breakdown"></div>
+    </div>
+
+    <div class="card">
+        <h2>ملخصك</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="num" id="stat-today">0/5</div>
+                <div class="name">صلوات اليوم</div>
+            </div>
+            <div class="stat-box">
+                <div class="num" id="stat-streak">0</div>
+                <div class="name">أيام كاملة متتالية</div>
+            </div>
+            <div class="stat-box">
+                <div class="num" id="stat-total">0</div>
+                <div class="name">إجمالي الصلوات المسجلة</div>
+            </div>
+            <div class="stat-box">
+                <div class="num" id="stat-full-days">0</div>
+                <div class="name">أيام كاملة (5/5)</div>
+            </div>
+            <div class="stat-box">
+                <div class="num" id="stat-tasbih">0</div>
+                <div class="name">إجمالي التسبيحات</div>
+            </div>
+            <div class="stat-box">
+                <div class="num" id="stat-missed">0</div>
+                <div class="name">صلوات فائتة متبقية</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>آخر ٧ أيام</h2>
+        <div class="bars" id="week-bars"></div>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="star"></i> شجرة عادتك</h2>
+        <div id="habit-tree" style="text-align:center"></div>
+        <p class="cal-note" id="habit-note" style="text-align:center"></p>
+    </div>
+
+    <div class="card">
+        <h2>آخر 30 يوماً</h2>
+        <div id="chart-30" style="width:100%"></div>
+        <p class="cal-note">كل عمود عدد الصلوات المسجلة في اليوم (من 5).</p>
+    </div>
+
+    <div class="card">
+        <h2>آخر 8 أسابيع</h2>
+        <div id="chart-8w" style="width:100%"></div>
+        <p class="cal-note">نسبة الالتزام الأسبوعية = الصلوات المسجلة ÷ 35.</p>
+    </div>
+
+    <div class="card">
+        <h2>هذا الشهر</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="num" id="month-days">0</div>
+                <div class="name">أيام فيها تسجيل</div>
+            </div>
+            <div class="stat-box">
+                <div class="num" id="month-prayers">0</div>
+                <div class="name">صلوات هذا الشهر</div>
+            </div>
+            <div class="stat-box">
+                <div class="num" id="month-avg">0%</div>
+                <div class="name">متوسط الالتزام</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/points.js"></script>
+<script src="js/stats.js"></script>
+
+
+
+</body>
+</html>

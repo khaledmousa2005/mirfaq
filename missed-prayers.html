@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - الصلوات الفائتة</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html" class="active">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+    <div class="card">
+        <h2>الصلوات الفائتة</h2>
+        <p style="text-align:center;margin-bottom:14px;">
+            سجّل الصلوات التي فاتتك، وكلما قضيت صلاة اضغط "قضيت واحدة" حتى ينتهي العدد بإذن الله.
+        </p>
+        <div id="missed-list"></div>
+        <p style="text-align:center;margin-top:16px;font-size:1.15rem;">
+            الإجمالي المتبقي: <strong id="missed-total" style="color:#e67e22;">0</strong>
+        </p>
+        <div style="text-align:center;margin-top:12px;">
+            <button class="btn danger" id="missed-reset">تصفير الكل</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="calendar"></i> خطة القضاء</h2>
+        <label for="qada-rate">كم صلاة ستقضي يومياً؟</label>
+        <input type="number" id="qada-rate" min="1" max="100" value="5">
+        <button class="btn" id="qada-plan-btn">احسب الخطة</button>
+        <p id="qada-plan-result" style="margin-top:12px;text-align:center;font-size:1.1rem;"></p>
+    </div>
+
+    <div class="card" style="text-align:center;">
+        <h2>الصيام الفائت</h2>
+        <p style="margin-bottom:10px;">عدد أيام الصيام الفائتة عليك:</p>
+        <div class="counter-row" style="justify-content:center;">
+            <div class="counter-controls">
+                <button class="btn small neutral" id="fast-dec">−</button>
+                <span class="count" id="fast-missed-count">0</span>
+                <button class="btn small" id="fast-inc">+</button>
+                <button class="btn small warn" id="fast-qada">قضيت يوماً</button>
+            </div>
+        </div>
+        <p style="margin-top:10px;">أيام قضيتها: <strong id="fast-done-count" style="color:#27ae60;">0</strong></p>
+    </div>
+</main>
+
+<div id="star-modal" class="modal">
+    <div class="modal-content">
+        <span id="close-star-modal" class="close">&times;</span>
+        <div class="star"><i data-icon="star" data-icon-size="48"></i></div>
+        <p>تقبل الله منا ومنك صالح الأعمال</p>
+    </div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/missed.js"></script>
+
+
+
+</body>
+</html>

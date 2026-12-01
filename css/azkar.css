@@ -1,0 +1,138 @@
+/* ===== الخطوط والأساسيات ===== */
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #16a085;
+    padding: 12px 30px;
+    color: #fff;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+.navbar .logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+}
+.navbar .nav-left a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+.navbar .nav-left a:hover {
+    color: #f1c40f;
+}
+
+/* ===== Search + Filter ===== */
+.azkar-search {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 15px;
+    background-color: #e8f6f3;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.azkar-search h2 {
+    margin-bottom: 10px;
+    color: #16a085;
+}
+.azkar-search input,
+.azkar-search select {
+    width: 100%;
+    padding: 8px 12px;
+    margin-top: 6px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* ===== قائمة الأذكار ===== */
+.azkar-list {
+    max-width: 900px;
+    margin: 20px auto;
+}
+.azkar-item {
+    background: #fff;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    font-size: 18px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.3s;
+}
+.azkar-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+.azkar-item::after {
+    content: attr(data-count);
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    background-color: #16a085;
+    color: #fff;
+    padding: 3px 7px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ===== أذكار بعد الصلاة ===== */
+.azkar-after-prayer,
+.morning-azkar,
+.evening-azkar {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+}
+.azkar-after-prayer h2,
+.morning-azkar h2,
+.evening-azkar h2 {
+    color: #16a085;
+    margin-bottom: 15px;
+}
+.azkar-after-prayer ul,
+.morning-azkar .azkar-group,
+.evening-azkar .azkar-group {
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 15px;
+}
+.azkar-after-prayer li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 10px;
+}
+.azkar-after-prayer li::before {
+    content: "•";
+    color: #16a085;
+    position: absolute;
+    left: 0;
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+    .navbar .nav-left {
+        margin-top: 10px;
+    }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مِرفاق - شاشة الأذان</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:Cairo,Almarai,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%}
+.ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;pointer-events:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#x{pointer-events:auto;position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;font-size:22px;line-height:40px;text-align:center;backdrop-filter:blur(4px)}
+.top{margin-top:11vh;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.now{font-size:15px;opacity:.9;letter-spacing:.3px}
+.name{font-size:54px;font-weight:800;margin:2px 0;color:#fff}
+.time{font-size:22px;opacity:.95;direction:ltr}
+.verse{margin-top:14px;font-size:17px;opacity:.9;font-family:"Amiri Quran",Cairo,serif;line-height:1.9}
+.sp{flex:1}
+.iq{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 18px;font-size:15px;margin-bottom:14px;backdrop-filter:blur(4px)}
+.iq b{font-size:20px;direction:ltr;display:inline-block;margin-inline-start:6px}
+.bar{width:68%;height:4px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:#e8c55a}
+.hint{font-size:12px;opacity:.7;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:18px;font-size:18px;font-weight:800;padding:7px 18px 7px 14px;border-radius:30px;background:rgba(0,0,0,.42);border:1.5px solid #e8c55a;color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+.brand img{width:28px;height:28px;border-radius:8px}
+.brand .co{color:#f3d77a}
+.brand span.sep{opacity:.6;font-weight:400}
+body.mid .top{margin-top:26vh}
+body.mid .name{font-size:64px}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui">
+  <div id="x" role="button" aria-label="إغلاق">×</div>
+  <div class="top"><div class="now" id="now">حان الآن وقت صلاة</div><div class="name" id="name">الفجر</div><div class="time" id="time">04:57</div>
+  <div class="verse" id="verse">﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا﴾</div></div>
+  <div class="sp"></div>
+  <div class="iq" id="iq">الإقامة بعد <b id="iqt">15:00</b></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="hint">اسحب لأسفل أو اضغط × للإغلاق</div>
+  <div class="brand"><img src="ek-mark.png" alt="" style="border-radius:7px"><img src="Mirfaq.png" alt=""><span class="co">الخالد تك</span><span class="sep">|</span><span>مِرفاق</span></div>
+</div>
+<script>
+const Q = new URLSearchParams(location.search);
+const STY = { fajr: { n: "الفجر", t: "04:57", sky: [[0.00, "#0b1a3a"], [0.55, "#3b4a86"], [1, "#e9a07a"]], glow: "#ffc48a", sun: 1 },
+  maghrib: { n: "المغرب", t: "18:12", sky: [[0, "#3a2a5a"], [0.5, "#d9684a"], [1, "#f6b45c"]], glow: "#ffd07a", sun: 1 },
+  isha: { n: "العشاء", t: "19:34", sky: [[0, "#050b1c"], [0.6, "#0e2147"], [1, "#1c3a5e"]], glow: "#cfe3ff", sun: 0 },
+  geo: { n: "الظهر", t: "12:04", sky: [[0, "#06382f"], [1, "#0d5c4b"]], glow: "#f3d77a", sun: 0, mid: 1 },
+  dunes: { n: "العصر", t: "15:28", sky: [[0, "#1d2c5e"], [0.55, "#8a5a8c"], [1, "#f0a56a"]], glow: "#ffd9a0", sun: 0 },
+  calli: { n: "الفجر", t: "04:57", sky: [[0, "#0a0f1e"], [1, "#16213f"]], glow: "#e8c55a", sun: 0, mid: 1 } };
+const key = STY[Q.get("style")] ? Q.get("style") : "fajr", S = STY[key];
+const KN = { fajr: "الفجر", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء" };
+const PK = Q.get("k"); if (KN[PK]) { S.n = KN[PK]; if (PK === "dhuhr" && Q.get("fri")) S.n = "الجمعة"; }
+if (Q.get("t")) S.t = Q.get("t");
+document.getElementById("name").textContent = S.n; document.getElementById("time").textContent = S.t;
+const IQ = Number(Q.get("iq") === null ? 15 : Q.get("iq")) * 60000; if (!IQ) document.getElementById("iq").style.display = "none";
+let CFG = {}; try { CFG = (JSON.parse(localStorage.getItem("mirfaq.settings") || "{}").ads) || {}; } catch (e) {}
+const CL = Object.assign({ btn: true, swipe: true, tap: false, auto: true, delay: 10, stop: false }, CFG.close || {});
+if (!CL.btn) document.getElementById("x").style.display = "none";
+document.querySelector(".hint").textContent = [CL.btn ? "اضغط × " : "", CL.swipe ? "اسحب لأسفل " : "", CL.tap ? "اضغط في أي مكان " : ""].filter(Boolean).join("أو ") + "للإغلاق";
+let DUR = Number(Q.get("dur") || 190) * 1000;
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+let W, H, DPR = Math.min(2, window.devicePixelRatio || 1);
+function size() { W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); }
+addEventListener("resize", size); size();
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = Array.from({ length: 90 }, () => ({ x: rnd(), y: rnd() * 0.6, r: 0.5 + rnd() * 1.4, p: rnd() * 6.28 }));
+const clouds = Array.from({ length: 5 }, () => ({ x: rnd(), y: 0.40 + rnd() * 0.14, s: 0.6 + rnd() * 0.8, v: 0.004 + rnd() * 0.006 }));
+const mix = (a, b, t) => a + (b - a) * t;
+function hex(c) { return [1, 3, 5].map((i) => parseInt(c.substr(i, 2), 16)); }
+function lerpC(c1, c2, t) { const a = hex(c1), b = hex(c2); return "rgb(" + a.map((v, i) => Math.round(mix(v, b[i], t))).join(",") + ")"; }
+function mosque(y0, col) {
+  g.fillStyle = col; g.beginPath();
+  const cx = W / 2, u = W / 100, b = y0;
+  g.moveTo(0, H); g.lineTo(0, b + 8 * u);
+  g.lineTo(cx - 44 * u, b + 8 * u);
+  // left minaret
+  const mn = (x) => { g.lineTo(x - 2.2 * u, b + 8 * u); g.lineTo(x - 2.2 * u, b - 22 * u); g.lineTo(x - 3.4 * u, b - 22 * u); g.lineTo(x, b - 30 * u); g.lineTo(x + 3.4 * u, b - 22 * u); g.lineTo(x + 2.2 * u, b - 22 * u); g.lineTo(x + 2.2 * u, b + 8 * u); };
+  mn(cx - 40 * u);
+  g.lineTo(cx - 26 * u, b + 8 * u); g.lineTo(cx - 26 * u, b - 6 * u);
+  g.quadraticCurveTo(cx - 26 * u, b - 26 * u, cx, b - 26 * u); g.quadraticCurveTo(cx + 26 * u, b - 26 * u, cx + 26 * u, b - 6 * u);
+  g.lineTo(cx + 26 * u, b + 8 * u);
+  mn(cx + 40 * u);
+  g.lineTo(W, b + 8 * u); g.lineTo(W, H); g.closePath(); g.fill();
+  // finial
+  g.fillRect(cx - 0.4 * u, b - 33 * u, 0.8 * u, 7 * u);
+}
+function star8(cx, cy, R, rot, fill, stroke) { g.beginPath(); for (let i = 0; i < 16; i++) { const a = rot + i * Math.PI / 8, r = i % 2 ? R * 0.62 : R; g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1.2; g.stroke(); } }
+function drawGeo(t) {
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#06382f"); gr.addColorStop(1, "#0d5c4b"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const cell = W / 4.2;
+  for (let y = -1; y < H / cell + 2; y++) for (let x = -1; x < W / cell + 2; x++) { const cx = x * cell + (y % 2 ? cell / 2 : 0), cy = y * cell * 0.86; const ph = Math.sin(t * 0.8 + x * 0.7 + y * 0.5); star8(cx, cy, cell * 0.42, t * 0.05 * (1 + (x + y) % 2 * -2), null, "rgba(243,215,122," + (0.16 + 0.12 * ph).toFixed(3) + ")"); }
+  const gl = g.createRadialGradient(W / 2, H * 0.64, 0, W / 2, H * 0.64, W * 0.7); gl.addColorStop(0, "rgba(243,215,122,.28)"); gl.addColorStop(1, "rgba(243,215,122,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 3; i++) { const ph = (t * 0.3 + i / 3) % 1; star8(W / 2, H * 0.64, W * 0.18 + ph * W * 0.55, t * 0.1, null, "rgba(243,215,122," + (0.45 * (1 - ph)).toFixed(3) + ")"); }
+  star8(W / 2, H * 0.64, W * 0.17, -Math.PI / 2, "rgba(6,56,47,.92)", "#f3d77a"); star8(W / 2, H * 0.64, W * 0.11, -Math.PI / 2 + Math.PI / 8, null, "rgba(243,215,122,.8)"); g.fillStyle = "#f3d77a"; g.beginPath(); g.arc(W / 2, H * 0.64, W * 0.02, 0, 6.283); g.fill();
+}
+function drawDunes(t) {
+  const gr = g.createLinearGradient(0, 0, 0, H); [[0, "#1d2c5e"], [0.5, "#8a5a8c"], [0.75, "#f0a56a"]].forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  stars.forEach((s) => { const a = 0.35 * (0.5 + 0.5 * Math.sin(t * 1.4 + s.p)); g.fillStyle = "rgba(255,255,255," + a.toFixed(2) + ")"; g.beginPath(); g.arc(s.x * W, s.y * H * 0.8, s.r, 0, 6.283); g.fill(); });
+  const sx = W * 0.5, sy = H * 0.66; const gl = g.createRadialGradient(sx, sy, 0, sx, sy, H * 0.35); gl.addColorStop(0, "rgba(255,217,160,.85)"); gl.addColorStop(1, "rgba(255,217,160,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#ffe7b8"; g.beginPath(); g.arc(sx, sy, W * 0.07, 0, 6.283); g.fill();
+  const layers = [["#a8587a", 0.70, 0.04, 0.9], ["#6e3b6e", 0.76, 0.05, 1.3], ["#3a2358", 0.84, 0.06, 1.7], ["#1a1236", 0.92, 0.05, 2.1]];
+  layers.forEach(([c, y0, amp, f], i) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 6) g.lineTo(x, H * y0 - Math.sin(x / W * f * 4 + i * 1.7) * H * amp - Math.sin(x / W * 9 + i) * 3); g.lineTo(W, H); g.fill(); });
+  mosque(H * 0.80, "#120c26");
+}
+function drawCalli(t) {
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#0a0f1e"); gr.addColorStop(1, "#16213f"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const cx = W / 2, cy = H * 0.64;
+  for (let i = 0; i < 6; i++) { const ph = (t * 0.22 + i / 6) % 1; g.strokeStyle = "rgba(232,197,90," + (0.4 * (1 - ph)).toFixed(3) + ")"; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, W * 0.12 + ph * W * 0.6, 0, 6.283); g.stroke(); }
+  const gl = g.createRadialGradient(cx, cy, 0, cx, cy, W * 0.5); gl.addColorStop(0, "rgba(232,197,90,.22)"); gl.addColorStop(1, "rgba(232,197,90,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(cx, cy); g.rotate(t * 0.08); for (let i = 0; i < 24; i++) { g.rotate(Math.PI / 12); g.fillStyle = "rgba(232,197,90,.55)"; g.fillRect(W * 0.3, -1, W * 0.04, 2); } g.restore();
+  g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#f3d77a"; g.shadowColor = "rgba(232,197,90,.6)"; g.shadowBlur = 20 + 8 * Math.sin(t * 2); g.font = "800 " + Math.round(W * 0.17) + "px Cairo, Amiri Quran, serif"; g.fillText("الله أكبر", cx, cy); g.shadowBlur = 0;
+}
+function draw(ms) {
+  if (key === "geo" || key === "dunes" || key === "calli") { const t0 = ms / 1000; (key === "geo" ? drawGeo : key === "dunes" ? drawDunes : drawCalli)(t0); document.getElementById("bar").style.width = (Math.min(1, ms / DUR) * 100).toFixed(1) + "%"; const left = Math.max(0, Math.ceil((IQ - ms) / 1000)); document.getElementById("iqt").textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); return; }
+  const t = ms / 1000, p = Math.min(1, ms / DUR);
+  const k = Math.min(1, ms / 14000); // الفجر/المغرب: تدرّج الضوء خلال أول 14 ثانية في المعاينة
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  S.sky.forEach(([o, c]) => gr.addColorStop(o, key === "isha" ? c : lerpC(S.sky[0][1], c, Math.min(1, 0.45 + 0.55 * k))));
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const hy = H * 0.74;
+  if (S.sun) {
+    const e = Math.min(1, ms / 15000), sy = key === "fajr" ? hy + H * 0.05 - e * H * 0.2 : hy - H * 0.2 + e * H * 0.1;
+    const r = H * 0.2, gl = g.createRadialGradient(W / 2, sy, 0, W / 2, sy, r * 2.2);
+    gl.addColorStop(0, S.glow + "cc"); gl.addColorStop(0.35, S.glow + "55"); gl.addColorStop(1, S.glow + "00");
+    g.fillStyle = gl; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#fff2c8"; g.beginPath(); g.arc(W / 2, sy, W * 0.085, 0, 6.283); g.fill();
+  } else {
+    const mx = W * 0.78, my = H * 0.43 + Math.sin(t / 6) * 4;
+    const gl = g.createRadialGradient(mx, my, 0, mx, my, W * 0.5);
+    gl.addColorStop(0, "#cfe3ff55"); gl.addColorStop(1, "#cfe3ff00"); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#f4f1e4"; g.beginPath(); g.arc(mx, my, W * 0.07, 0, 6.283); g.fill();
+    g.fillStyle = "#0e2147"; g.beginPath(); g.arc(mx + W * 0.028, my - W * 0.012, W * 0.06, 0, 6.283); g.fill();
+  }
+  if (key !== "maghrib") stars.forEach((s) => { const a = (key === "fajr" ? Math.max(0, 1 - k * 1.1) : 1) * (0.55 + 0.45 * Math.sin(t * 1.6 + s.p)); if (a <= 0) return; g.fillStyle = "rgba(255,255,255," + a.toFixed(2) + ")"; g.beginPath(); g.arc(s.x * W, s.y * H, s.r, 0, 6.283); g.fill(); });
+  clouds.forEach((c) => { const x = ((c.x + t * c.v) % 1.3) * W - W * 0.15; g.fillStyle = key === "isha" ? "rgba(120,150,200,.10)" : "rgba(255,255,255,.18)"; g.beginPath(); g.ellipse(x, c.y * H, W * 0.16 * c.s, H * 0.02 * c.s, 0, 0, 6.283); g.ellipse(x + W * 0.08 * c.s, c.y * H - H * 0.008, W * 0.1 * c.s, H * 0.018 * c.s, 0, 0, 6.283); g.fill(); });
+  const dark = key === "isha" ? "#050a18" : key === "fajr" ? "#10172e" : "#2a1636";
+  mosque(hy, dark);
+  // نوافذ مضيئة
+  const u = W / 100; g.fillStyle = "rgba(255,214,120," + (0.6 + 0.2 * Math.sin(t * 2)).toFixed(2) + ")";
+  [-40, 40].forEach((dx) => g.fillRect(W / 2 + dx * u - 0.5 * u, hy - 16 * u, u, 3 * u));
+  g.fillRect(W / 2 - 4 * u, hy - 6 * u, 2 * u, 5 * u); g.fillRect(W / 2 + 2 * u, hy - 6 * u, 2 * u, 5 * u);
+  // تموّج ضوء الأذان
+  for (let i = 0; i < 3; i++) { const ph = ((t * 0.35 + i / 3) % 1), r = W * 0.12 + ph * W * 0.5; g.strokeStyle = "rgba(255,230,160," + (0.28 * (1 - ph)).toFixed(3) + ")"; g.lineWidth = 2; g.beginPath(); g.arc(W / 2, hy - 28 * u, r, 0, 6.283); g.stroke(); }
+  document.getElementById("bar").style.width = (p * 100).toFixed(1) + "%";
+  const left = Math.max(0, Math.ceil((IQ - ms) / 1000)); document.getElementById("iqt").textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
+}
+window.__draw = draw;
+const NATIVE = !!(window.MirfaqAndroid && window.MirfaqAndroid.getAdhanState);
+let autoDone = false, T0 = performance.now(), everPlaying = false, endedAt = 0, closed = false, st = null;
+function closeNow(stopToo) {
+  if (closed) return; closed = true;
+  try { if (stopToo && window.MirfaqAndroid) window.MirfaqAndroid.stopAdhan(); } catch (e) {}
+  try { if (window.MirfaqAndroid && window.MirfaqAndroid.closeAdhanScreen) { window.MirfaqAndroid.closeAdhanScreen(); setTimeout(() => { closed = false; }, 1500); return; } } catch (e) {}
+  history.length > 1 ? history.back() : (location.href = "index.html");
+}
+function poll() {
+  if (!NATIVE) return;
+  try {
+    st = JSON.parse(window.MirfaqAndroid.getAdhanState());
+    if (st.playing) { everPlaying = true; endedAt = 0; }
+    else if (everPlaying && !endedAt) { endedAt = performance.now(); document.getElementById("now").textContent = "انتهى الأذان"; }
+  } catch (e) {}
+}
+setInterval(poll, 400); poll();
+// عرض تجريبي في المتصفح: صوت الأذان المختار يعمل مع الشاشة
+if (!NATIVE && Q.get("demo") && !Q.get("frame")) { try { const a = new Audio(Q.get("snd") || "audio/adhan_eg01.ogg"); a.play().catch(() => {}); window.__a = a; a.onended = () => { endedAt = performance.now(); document.getElementById("now").textContent = "انتهى الأذان"; }; } catch (e) {} }
+if (!Q.get("frame")) (function loop() {
+  const now = performance.now();
+  let ms = now - T0;
+  if (NATIVE && st && st.playing) { ms = st.pos; DUR = st.dur || DUR; }
+  else if (window.__a && !window.__a.paused) { ms = window.__a.currentTime * 1000; DUR = (window.__a.duration || 190) * 1000; }
+  draw(ms);
+  if (endedAt && CL.auto && !autoDone && now - endedAt > CL.delay * 1000) { autoDone = true; closeNow(false); }
+  requestAnimationFrame(loop);
+})();
+document.getElementById("x").onclick = () => closeNow(CL.stop);
+let sy0 = null;
+addEventListener("touchstart", (e) => { sy0 = e.touches[0].clientY; });
+addEventListener("touchend", (e) => { if (sy0 !== null && CL.swipe && e.changedTouches[0].clientY - sy0 > 120) closeNow(CL.stop); sy0 = null; });
+cv.addEventListener("click", () => { if (CL.tap) closeNow(CL.stop); });
+document.querySelector(".ui").addEventListener("click", (e) => { if (CL.tap && e.target.id !== "x") closeNow(CL.stop); });
+</script></body></html>

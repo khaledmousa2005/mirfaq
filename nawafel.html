@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - السنن والنوافل</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+    <div class="card">
+        <h2><i data-icon="mosque"></i> السنن الرواتب (12 ركعة في اليوم)</h2>
+        <p style="margin-bottom:10px;font-size:0.95rem;">
+            قال ﷺ: «من صلى اثنتي عشرة ركعة في يوم وليلة بُني له بهن بيت في الجنة» (رواه مسلم).
+        </p>
+        <div class="counter-row"><span class="label">ركعتان قبل الفجر</span><span>٢</span></div>
+        <div class="counter-row"><span class="label">أربع قبل الظهر وركعتان بعدها</span><span>٦</span></div>
+        <div class="counter-row"><span class="label">ركعتان بعد المغرب</span><span>٢</span></div>
+        <div class="counter-row"><span class="label">ركعتان بعد العشاء</span><span>٢</span></div>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="sun"></i> صلاة الضحى</h2>
+        <p id="duha-time" style="text-align:center;font-size:1.1rem;"></p>
+        <p style="font-size:0.95rem;margin-top:6px;">
+            أقلها ركعتان، وتُصلى بعد ارتفاع الشمس قيد رمح حتى قبيل الزوال.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="moon"></i> قيام الليل والوتر</h2>
+        <p id="last-third" style="text-align:center;font-size:1.1rem;font-weight:700;color:#27ae60;"></p>
+        <p style="font-size:0.95rem;margin-top:6px;">
+            الثلث الأخير من الليل أفضل أوقات القيام والدعاء، ويُختم بالوتر قبل الفجر.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="book"></i> مخطط ختم القرآن</h2>
+        <label for="khatma-days">في كام يوم تريد الختم؟</label>
+        <input type="number" id="khatma-days" min="1" max="365" value="30">
+        <button class="btn" id="khatma-calc">احسب الخطة</button>
+        <p id="khatma-result" style="margin-top:12px;text-align:center;font-size:1.1rem;"></p>
+    </div>
+</main>
+
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const { times } = getCurrentAndNext();
+    const duha = new Date(times.sunrise.getTime() + 20 * 60000);
+    document.getElementById("duha-time").innerHTML =
+        "يبدأ وقتها اليوم تقريباً بعد <strong>" + formatTime(duha) + "</strong>";
+
+    document.getElementById("last-third").textContent =
+        "يبدأ الثلث الأخير من الليل الليلة: " + formatTime(lastThirdOfNight());
+
+    document.getElementById("khatma-calc").addEventListener("click", () => {
+        const days = Math.max(1, Number(document.getElementById("khatma-days").value) || 30);
+        const pagesPerDay = Math.ceil(604 / days);
+        const perPrayer = Math.ceil(pagesPerDay / 5);
+        document.getElementById("khatma-result").innerHTML =
+            "تقرأ <strong>" + pagesPerDay + "</strong> صفحة يومياً" +
+            " ≈ <strong>" + perPrayer + "</strong> صفحات بعد كل صلاة.";
+    });
+});
+</script>
+
+
+
+</body>
+</html>

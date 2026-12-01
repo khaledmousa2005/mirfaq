@@ -1,0 +1,262 @@
+/* ---------------------------
+   بطاقات عامة للصفحات الداخلية
+---------------------------- */
+.page-main {
+    max-width: 900px;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.10);
+}
+
+.card h2 {
+    color: #2c3e50;
+    margin-bottom: 14px;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+/* صف فيه عداد واسم */
+.counter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.counter-row:last-child { border-bottom: none; }
+
+.counter-row .label {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.counter-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.counter-controls .count {
+    min-width: 44px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #27ae60;
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: #fff;
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+.btn:hover { transform: scale(1.05); }
+
+.btn.warn { background: linear-gradient(135deg, #e67e22, #f39c12); }
+.btn.danger { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+.btn.neutral { background: linear-gradient(135deg, #7f8c8d, #95a5a6); }
+.btn.small { padding: 5px 12px; font-size: 0.95rem; }
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
+}
+
+input[type="text"], input[type="number"], input[type="email"], select {
+    width: 100%;
+    padding: 10px 14px;
+    margin: 6px 0 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 16px;
+    font-family: 'Cairo', 'Almarai', sans-serif;
+    background: #fff;
+    color: #2c3e50;
+}
+
+label { font-weight: 700; }
+
+/* شريط تقدم */
+.progress-bar {
+    width: 100%;
+    height: 14px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+.progress-bar .fill {
+    height: 100%;
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+/* شبكة إحصائيات */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+}
+
+.stat-box {
+    background: rgba(255,255,255,0.5);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.stat-box .num {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #27ae60;
+}
+
+.stat-box .name {
+    font-size: 0.95rem;
+    color: #34495e;
+}
+
+body.dark .stat-box { background: rgba(15,23,42,0.7); }
+body.dark .stat-box .name { color: #cbd5e1; }
+
+/* الأعمدة البيانية البسيطة */
+.bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 160px;
+    gap: 8px;
+    padding: 10px 4px 0;
+}
+
+.bar-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 6px;
+}
+
+.bar-item .bar {
+    width: 70%;
+    max-width: 46px;
+    background: linear-gradient(180deg, #2ecc71, #27ae60);
+    border-radius: 8px 8px 0 0;
+    min-height: 4px;
+    transition: height 0.5s ease;
+}
+
+.bar-item .bar-label {
+    font-size: 0.8rem;
+    color: #34495e;
+    text-align: center;
+}
+
+body.dark .bar-item .bar-label { color: #cbd5e1; }
+
+/* شارات الإنجازات */
+.badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.badge {
+    background: rgba(255,255,255,0.5);
+    border-radius: 16px;
+    padding: 18px 12px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.badge .emoji { font-size: 2.4rem; }
+.badge .title { font-weight: 700; margin-top: 6px; }
+.badge .desc { font-size: 0.85rem; color: #566573; margin-top: 4px; }
+
+.badge.locked { opacity: 0.45; filter: grayscale(0.8); }
+.badge.unlocked { border: 2px solid #27ae60; }
+
+body.dark .badge { background: rgba(15,23,42,0.7); }
+body.dark .badge .desc { color: #cbd5e1; }
+
+/* السبحة */
+.tasbih-main {
+    max-width: 600px;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.tasbih-circle {
+    width: 230px;
+    height: 230px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #27ae60, #1e8a5a);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 8px 18px rgba(39, 174, 96, 0.4);
+    transition: transform 0.1s ease;
+}
+
+.tasbih-circle:active { transform: scale(0.96); }
+
+.tasbih-circle .dhikr {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 0 18px;
+}
+
+.tasbih-circle .count {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.tasbih-info {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    gap: 10px;
+}
+
+.tasbih-info .box { flex: 1; }
+.tasbih-info .num { font-size: 1.4rem; font-weight: 700; color: #27ae60; }
+
+@media (max-width: 768px) {
+    .counter-row { flex-wrap: wrap; }
+}

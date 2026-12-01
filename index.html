@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - الصفحة الرئيسية</title>
+    <meta name="description" content="مِرفاق.. خيرُ رفيقٍ لخيرِ طريق. مواقيت الصلاة، الأذكار، السبحة، والقضاء - يعمل بدون إنترنت.">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="icons/logo-small.svg"><link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="مِرفاق">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="dashboard-main home2">
+    <!-- المناسبات الموسمية + إعلان التحكم عن بُعد -->
+    <section class="seasonal-banner" id="seasonal-banner" style="display:none;"></section>
+
+    <!-- البطل: التاريخ والموقع والصلاة القادمة وتقدم اليوم -->
+    <section class="hero-next h2-hero" id="hero-next">
+        <div class="h2-top">
+            <div class="h2-date">
+                <p class="current-date">...</p>
+                <p class="current-time">...</p>
+            </div>
+            <div class="h2-tools header-buttons">
+                <button id="dark-light-btn" aria-label="الوضع الليلي"><i data-icon="moon"></i> <span>الوضع الليلي</span></button>
+                <button id="simple-mode-btn" aria-label="وضع مبسط"><i data-icon="check"></i> <span>وضع مبسط</span></button>
+                <button id="focus-mode-btn" aria-label="وضع التركيز"><i data-icon="focus"></i> <span>وضع التركيز</span></button>
+            </div>
+        </div>
+        <a class="h2-loc" href="settings.html#loc" id="current-location-link"><span id="current-location"></span><em id="loc-chip-note"></em></a>
+        <div class="hero-label"><i data-icon="mosque" data-icon-size="20"></i> الصلاة القادمة</div>
+        <div class="ring-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+                <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7cf8f"/><stop offset="1" stop-color="#7fe0bd"/></linearGradient></defs>
+                <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+            </svg>
+            <div class="ring-inner">
+                <div class="hero-name" id="hero-name">--</div>
+                <div class="hero-time" id="hero-time">--</div>
+            </div>
+        </div>
+        <div class="hero-sub">الوقت المتبقي</div>
+        <div class="hero-count" id="hero-count">--</div>
+        <p id="next-prayer-banner" hidden></p><p id="time-left-banner" hidden></p>
+        <div class="h2-prog today-progress" id="today-progress">
+            <div class="h2-prog-t"><span>صلوات اليوم</span><span class="big" id="progress-text">0 / 5</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+    </section>
+
+    <section class="daily-tip" id="women-banner" style="display:none"><p style="font-weight:700">وضع العذر الشرعي مفعّل: تتبع الصلوات متوقف ولا تنقطع سلسلتك. يمكنك إيقافه من الإعدادات.</p></section>
+    <section class="daily-tip" id="azkar-prompt" style="display:none"><h2 id="azkar-prompt-t"></h2><a class="btn small" href="azkar.html">افتح الأذكار</a> <button class="btn small neutral" id="azkar-prompt-x" type="button">تم</button></section>
+
+    <!-- وصول سريع -->
+    <section class="h2-quick" aria-label="وصول سريع">
+        <a href="quran.html"><i data-icon="quran" data-icon-size="26"></i><span>المصحف</span></a>
+        <a href="azkar.html"><i data-icon="book" data-icon-size="26"></i><span>الأذكار</span></a>
+        <a href="tasbih.html"><i data-icon="beads" data-icon-size="26"></i><span>السبحة</span></a>
+        <a href="qibla.html"><i data-icon="compass" data-icon-size="26"></i><span>القبلة</span></a>
+        <a href="missed-prayers.html"><i data-icon="clock" data-icon-size="26"></i><span>الفائتة</span></a>
+        <a href="hijri.html"><i data-icon="calendar" data-icon-size="26"></i><span>التقويم</span></a>
+        <a href="stats.html"><i data-icon="chart" data-icon-size="26"></i><span>إحصائياتي</span></a>
+        <a href="tools.html"><i data-icon="star" data-icon-size="26"></i><span>كل الأدوات</span></a>
+    </section>
+
+    <!-- الصلوات اليومية -->
+    <section class="daily-prayers">
+        <h2 class="h2-title"><span></span>صلوات اليوم</h2>
+        <div class="prayer-cards" id="prayer-cards"></div>
+    </section>
+
+    <!-- ورد اليوم -->
+    <section class="daily-tip" id="wird-card">
+        <h2><i data-icon="quran"></i> ورد اليوم</h2>
+        <p id="wird-quran" class="wird-ayah"><span class="qv sel-ok" id="wird-qv" data-q="94:5-6"></span></p>
+        <p id="wird-dhikr" style="font-weight:700"></p>
+        <p id="wird-khatmah" class="cal-note"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="wird-p1" type="button">قرأت صفحة</button><button class="btn small" id="wird-p5" type="button">قرأت 5 صفحات</button><a class="btn small neutral" href="quran.html">افتح المصحف</a></div>
+    </section>
+
+    <div class="h2-two">
+        <!-- نصيحة اليوم -->
+        <section class="daily-tip">
+            <h2><i data-icon="star"></i> نصيحة اليوم</h2>
+            <p id="daily-tip-text"></p>
+            <button id="new-tip-btn">نصيحة جديدة</button>
+        </section>
+        <!-- القبلة -->
+        <section class="daily-tip h2-qibla">
+            <h2><i data-icon="kaaba"></i> اتجاه القبلة</h2>
+            <div class="qibla-dial">
+                <div class="kaaba"><i data-icon="kaaba" data-icon-size="48"></i></div>
+                <div class="arrow" id="qibla-arrow"></div>
+                <div class="north">N</div>
+            </div>
+            <p id="qibla-deg" style="margin-top:10px;font-weight:700;"></p>
+            <button id="qibla-compass-btn" class="btn small" style="margin-top:8px;">استخدم بوصلة الهاتف</button>
+        </section>
+    </div>
+
+    <!-- تنبيه الصيام -->
+    <section class="fasting-alert">
+        <button id="smart-fasting-btn">نبهني لصيام غداً</button>
+    </section>
+
+    <!-- دعم مِرفاق -->
+    <a class="h2-donate" id="home-donate" href="donate.html">
+        <span class="h2-d-ico"><i data-icon="hands" data-icon-size="26"></i></span>
+        <span class="h2-d-t"><strong>الصدقة والتبرع</strong><small>حملات الخالد تك ودليل جهات خيرية</small></span>
+    </a>
+</main>
+
+<!-- نافذة النجمة -->
+<div id="star-modal" class="modal">
+    <div class="modal-content">
+        <span id="close-star-modal" class="close">&times;</span>
+        <div class="star"><i data-icon="star" data-icon-size="48"></i></div>
+        <p>تقبل الله منا ومنك صالح الأعمال</p>
+    </div>
+</div>
+
+<!-- نافذة الأذان -->
+<div id="adhan-modal" class="modal">
+    <div class="modal-content">
+        <div class="star"><i data-icon="mosque" data-icon-size="48"></i></div>
+        <p class="adhan-prayer-name" style="font-size:1.3rem;font-weight:700;"></p>
+        <p class="sel-ok" style="line-height:2;font-size:1rem;margin:10px 0">دعاء بعد الأذان: اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ <small>(رواه البخاري)</small></p>
+        <button id="stop-adhan">إيقاف الأذان</button>
+    </div>
+</div>
+
+<!-- نافذة تنبيه الصيام -->
+<div id="fasting-modal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div class="star"><i data-icon="moon" data-icon-size="48"></i></div>
+        <p>تم ضبط تذكير صيام الغد بإذن الله</p>
+        <label for="fasting-count">عدد الأيام التي تنوي صيامها:</label>
+        <input type="number" id="fasting-count" min="1" value="1">
+    </div>
+</div>
+
+<!-- وضع التركيز -->
+<div id="focus-overlay">
+    <div class="big-clock" id="focus-clock"></div>
+    <div class="focus-next" id="focus-next"></div>
+    <div class="focus-qibla" id="focus-qibla"></div>
+    <p style="opacity:0.7;">لا إله إلا الله</p>
+    <button id="close-focus-overlay">خروج من وضع التركيز</button>
+</div>
+
+<!-- JS -->
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/native.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/home-extra.js"></script>
+<script src="js/azkar-cats.js"></script>
+<script src="js/location.js"></script>
+<script src="js/home2.js"></script>
+
+
+
+</body>
+</html>
