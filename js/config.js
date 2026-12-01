@@ -25,6 +25,7 @@
       etisalat: Object.assign({}, d.methods.etisalat, sm.etisalat || {})
     } }) });
   }
+  try { if (/[?&]mfreset=1/.test(location.search)) { ["mirfaq.bannerDismissed", "mirfaq.popupSeen", "mirfaq.updateDismissed"].forEach((k) => localStorage.removeItem(k)); } } catch (e) {}
   let cfg = {};
   try { cfg = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { cfg = {}; }
   cfg = withDefaults(cfg);

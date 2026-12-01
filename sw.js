@@ -3,7 +3,7 @@
    يخزن كل ملفات التطبيق للعمل بدون إنترنت
 ========================================= */
 
-const CACHE_VERSION = "mirfaq-v3.8.0";
+const CACHE_VERSION = "mirfaq-v3.8.1";
 
 const ASSETS = [
   "img/charity/aburish.webp", "img/charity/clothing.webp", "img/charity/efb.webp", "img/charity/kasr.webp", "img/charity/lifemakers.webp", "img/charity/mersal.webp", "img/charity/myf.webp", "img/charity/orman.webp", "img/charity/rc.webp", "img/charity/resala.webp", "img/charity/zahrawan.webp", "img/charity/zakat.webp",
@@ -124,17 +124,26 @@ self.addEventListener("activate", (event) => {
     );
 });
 
-// أوفلاين أولاً: كاش ثم شبكة
+// صفحات وسكربتات وأنماط: الشبكة أولاً (فيصل أي تحديث فوراً) ثم الكاش أوفلاين. بقية الملفات الثقيلة: كاش أولاً
 self.addEventListener("fetch", (event) => {
     if (event.request.method !== "GET") return;
+    const u = new URL(event.request.url);
+    if (u.origin !== self.location.origin) return;
+    const fresh = event.request.mode === "navigate" || /\.(html|js|css|json)$/.test(u.pathname) || u.pathname.endsWith("/");
+    if (fresh) {
+        event.respondWith(
+            fetch(event.request, { cache: "no-cache" }).then((res) => {
+                if (res.ok) { const copy = res.clone(); caches.open(CACHE_VERSION).then((c) => c.put(event.request, copy)); }
+                return res;
+            }).catch(() => caches.match(event.request, { ignoreSearch: true }).then((c) => c || caches.match("index.html")))
+        );
+        return;
+    }
     event.respondWith(
         caches.match(event.request, { ignoreSearch: true }).then((cached) => {
             if (cached) return cached;
             return fetch(event.request).then((res) => {
-                if (res.ok && event.request.url.startsWith(self.location.origin)) {
-                    const copy = res.clone();
-                    caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, copy));
-                }
+                if (res.ok) { const copy = res.clone(); caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, copy)); }
                 return res;
             }).catch(() => caches.match("index.html"));
         })
